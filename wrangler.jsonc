@@ -8,10 +8,16 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    // Unknown paths get public/404.html with a real 404 status.
+    "not_found_handling": "404-page"
   },
   "kv_namespaces": [
     // Early-access sign-ups from the home page form. Keys: "email:<address>", values: JSON with signed_up_at, source, country.
     { "binding": "WAITLIST", "id": "e4392ecdf2f84e84b1645592e58aa5bd" }
+  ],
+  "ratelimits": [
+    // At most 5 sign-up attempts per minute from one visitor (keyed by IP inside the Worker; the IP is never stored).
+    { "name": "WAITLIST_LIMITER", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }
   ]
 }
