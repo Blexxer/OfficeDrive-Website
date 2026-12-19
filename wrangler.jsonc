@@ -1,0 +1,9 @@
+{
+  // OfficeDrive public website (officedrive.io). Static files only, no Worker code.
+  // Cloudflare Workers Builds deploys this on every push to main.
+  "name": "officedrive-website",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./public"
+  }
+}

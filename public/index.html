@@ -1,0 +1,775 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OfficeDrive</title>
+  <meta name="description" content="OfficeDrive — Add Intelligence to your office. Plain language. Deterministic math.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-violet': '#7044E0',
+        'accent-teal': '#18B0A8',
+        'accent-magenta': '#9238C2',
+        'verified': '#8EF2EC',
+        'light-primary': '#5724C7',
+        'light-on-primary': '#FFFFFF',
+        'light-background': '#FDF7FF',
+        'light-on-background': '#1D1A23',
+        'light-surface': '#FDF7FF',
+        'light-on-surface': '#1D1A23',
+        'dark-primary': '#CEBDFF',
+        'dark-on-primary': '#21005E',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#18181B',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-background': '#000000',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#000000',
+        'dark-surface-header': '#0C0C0E',
+        'dark-surface-container-low': '#121214',
+        'dark-surface-container': '#18181B',
+        'dark-surface-container-high': '#222226',
+        'dark-surface-container-highest': '#27272A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'caption': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '78px', letterSpacing: '-2.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.44px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12.5px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.88px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'panel-enter': '220ms',
+        'shimmer-slow': '12000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'shimmer-slow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease',
+        'panel-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'shimmer-slow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: #ffffff;
+      color-scheme: light;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tv-slide-section {
+      transform: translateY(100%);
+      visibility: hidden;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), visibility 520ms;
+    }
+
+    .tv-slide-section.is-open {
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .tv-header {
+      background: #000000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .tv-shimmer-text {
+      color: #ffffff;
+      background: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #c4b5fd 16%,
+        #5eead4 32%,
+        #fde68a 48%,
+        #fda4af 64%,
+        #93c5fd 80%,
+        #ffffff 100%
+      );
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 0 24px rgba(94, 234, 212, 0.24))
+        drop-shadow(0 0 46px rgba(196, 181, 253, 0.20));
+      animation: tv-text-shimmer 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes tv-bar-shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes tv-text-shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .tv-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease, visibility 180ms;
+    }
+
+    .tv-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .tv-overlay-body {
+      transform: translateY(6px);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tv-overlay.is-open .tv-overlay-body {
+      transform: translateY(0);
+    }
+
+    .erp-slot {
+      position: relative;
+      overflow: hidden;
+      padding-block: 4px;
+      margin-block: -4px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .erp-reel-layer {
+      will-change: transform, opacity;
+      transition: transform 420ms cubic-bezier(0.18, 1, 0.3, 1), opacity 300ms ease;
+    }
+
+    .erp-reel-outgoing {
+      position: absolute;
+      inset: 4px 0 auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .erp-reel-outgoing.is-rolling-up {
+      transform: translateY(-115%);
+      opacity: 0.15;
+    }
+
+    .erp-reel-outgoing.is-rolling-down {
+      transform: translateY(115%);
+      opacity: 0.15;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tv-header,
+      .tv-shimmer-text {
+        animation: none;
+      }
+      .tv-overlay,
+      .tv-overlay-body,
+      .erp-reel-layer {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 font-body antialiased selection:bg-zinc-200 selection:text-zinc-900">
+
+  <!-- Compact Shimmering Header -->
+  <header class="tv-header fixed top-0 left-0 right-0 z-30 flex items-center justify-between gap-lg pl-md pr-xl md:pl-lg md:pr-3xl py-md">
+    <a href="#top" id="header-home" class="inline-flex items-center text-dark-on-surface font-headline text-[22px] leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-on-surface focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
+      <span data-design-text-token="title-md"><span class="font-medium text-white">office</span><span class="font-medium text-[#60a5fa]">drive</span><span class="text-white">.</span></span>
+    </a>
+
+    <nav class="flex items-center gap-xs" aria-label="Primary">
+      <button type="button" id="signin-trigger" class="inline-flex items-center gap-xs px-lg py-sm rounded-full border border-white/10 bg-white/[0.03] text-dark-on-surface hover:bg-white/[0.08] hover:border-white/25 transition-colors duration-state-change whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-on-surface" aria-expanded="false" aria-controls="signin-panel">
+        <span data-design-text-token="label-sm" class="font-label text-[14px] font-medium">Sign in</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Fixed Hero (Section 1) -->
+  <section id="top" class="fixed inset-0 z-10 w-full bg-white flex flex-col items-center justify-center overflow-hidden px-lg sm:px-xl py-2xl" aria-label="OfficeDrive">
+    <main class="relative z-10 max-w-7xl w-full mx-auto flex flex-col items-center justify-center text-center">
+      <div class="flex flex-col items-center gap-[56px] max-w-7xl w-full">
+
+        <!-- ERP & Business Software Row with OfficeDrive Bridge -->
+        <div class="w-full flex flex-wrap lg:flex-nowrap items-center justify-center gap-md lg:gap-0" role="region" aria-label="Connected software systems bridged by OfficeDrive">
+
+          <!-- Left Software Group -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-md lg:gap-md">
+            <!-- SAP -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="0">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-16 h-16 sm:w-[76px] sm:h-[76px]" viewBox="0 0 24 24" fill="#0FAAFF" aria-hidden="true">
+                  <path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">SAP</span>
+            </div>
+
+            <!-- NetSuite -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="1">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.5 2.5h9.2v4.2H6.7v14.8H2.5V2.5Z" fill="#18181B"/>
+                  <path d="M21.5 21.5h-9.2v-4.2h5V2.5h4.2v19Z" fill="#38BDF8"/>
+                  <path d="M6.7 2.5h4.5l6.1 14.8v4.2h-4.5L6.7 6.7V2.5Z" fill="#2563EB"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">NetSuite</span>
+            </div>
+
+            <!-- Dynamics 365 -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="2">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true">
+                  <path d="M4.59 7.41l4.94 3.54L4.59 24zm0-7.41v6.36l9.53 5.29 4.59-3.52zm0 24l14.82-8.47v-6.7Z"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">Dynamics</span>
+            </div>
+
+            <!-- Oracle -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="3">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-14 h-11 sm:w-[72px] sm:h-14" viewBox="0 0 32 24" fill="#F80000" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M10 4h12a8 8 0 0 1 0 16H10A8 8 0 0 1 10 4Zm0 3.5a4.5 4.5 0 0 0 0 9h12a4.5 4.5 0 0 0 0-9H10Z"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">Oracle</span>
+            </div>
+          </div>
+
+          <!-- Left Bridge Connector -->
+          <div class="hidden lg:flex items-center relative w-12 xl:w-14 h-[144px] -mt-6 shrink-0 mx-2 overflow-hidden" aria-hidden="true">
+            <div class="w-full h-[1px] bg-gradient-to-r from-zinc-900/10 via-[#2563eb]/35 to-[#2563eb]/70"></div>
+          </div>
+
+          <!-- Central OfficeDrive Folder -->
+          <div class="flex flex-col items-center gap-0 mx-sm lg:mx-4 shrink-0">
+            <div class="w-[136px] h-[112px] sm:w-[172px] sm:h-[144px] flex items-center justify-center">
+              <svg class="w-[128px] h-[128px] sm:w-[164px] sm:h-[164px] drop-shadow-[0_14px_28px_rgba(37,99,235,0.24)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/>
+                <path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/>
+              </svg>
+            </div>
+            <span class="-mt-1 font-headline text-[28px] sm:text-[34px] leading-none tracking-[-0.03em] whitespace-nowrap">
+              <span class="font-semibold text-zinc-900">office</span><span class="font-semibold text-[#2563eb]">drive</span><span class="text-zinc-900">.</span>
+            </span>
+          </div>
+
+          <!-- Right Bridge Connector -->
+          <div class="hidden lg:flex items-center relative w-12 xl:w-14 h-[144px] -mt-6 shrink-0 mx-2 overflow-hidden" aria-hidden="true">
+            <div class="w-full h-[1px] bg-gradient-to-r from-[#2563eb]/70 via-[#2563eb]/35 to-zinc-900/10"></div>
+          </div>
+
+          <!-- Right Software Group -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-md lg:gap-md">
+            <!-- QuickBooks -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="4">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="#2CA01C" aria-hidden="true">
+                  <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">QuickBooks</span>
+            </div>
+
+            <!-- ADP -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="5">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-14 h-14 sm:w-[72px] sm:h-[72px]" viewBox="0 0 24 24" fill="#EF4444" aria-hidden="true">
+                  <path d="M15.08584 11.9999a3.13031 3.13031 0 0 1-3.12003 3.12002h-1.2v-1.37144h1.2a1.74859 1.74859 0 1 0 0-3.49717h-1.2V8.87987h1.2a3.13031 3.13031 0 0 1 3.12003 3.12002M8.43436 8.87987v2.53716H6.27434l-.78858 1.37144H9.8058v-3.9086Zm15.56584 1.9543a4.28575 4.28575 0 0 1-4.28575 4.28575v2.33145h-3.70289V15.6342a5.36233 5.36233 0 0 1-4.08003 1.81716H8.43436v-2.33145H5.69148l-1.37144 2.33145H0L6.34291 6.54842h5.6229a5.59548 5.59548 0 0 1 4.08004 1.81716V6.54842h3.70289a4.2789 4.2789 0 0 1 4.25146 4.28575m-12.03439 5.24576a4.09032 4.09032 0 0 0 3.7029-2.33145h1.74858v2.33145h.96v-2.33145h1.37145a2.91088 2.91088 0 0 0 2.9143-2.91431 2.94174 2.94174 0 0 0-2.94859-2.91431H17.383v3.49717h-1.37144a4.11432 4.11432 0 0 0-4.04575-3.49717H7.16577l-4.76575 8.16007h1.13144l1.37144-2.33145h4.9029v2.33145zm7.74864-7.20006h-1.37144v1.37144h1.37144a.57943.57943 0 0 1 .58286.58286.6.6 0 0 1-.58286.58286h-1.37144v1.37144h1.37144a1.9543 1.9543 0 0 0 1.9543-1.9543 1.97487 1.97487 0 0 0-1.9543-1.9543"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">ADP</span>
+            </div>
+
+            <!-- Connecteam -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="6">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-14 h-9 sm:w-[72px] sm:h-11" viewBox="0 3 32 17" fill="none" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M23.8417 3.39795C21.6957 3.39795 19.6191 4.33475 18.1425 5.96835L10.5178 13.9584C9.73662 14.7675 8.75868 15.2316 7.83474 15.2316C5.86987 15.2316 4.27136 13.5643 4.27136 11.5146C4.27136 9.46514 5.86987 7.79772 7.83474 7.79772C8.80612 7.79772 9.72512 8.21715 10.389 8.92972L13.4376 5.81384C11.9719 4.25155 9.94643 3.34229 7.83474 3.34229C3.51462 3.34229 0 7.00834 0 11.5146C0 16.021 3.51462 19.687 7.83474 19.687C9.81594 19.687 11.6899 18.8784 13.2882 17.3411L13.295 17.3483L13.5528 17.0772C13.5978 17.0307 13.6427 16.9835 13.6873 16.9358L21.1843 9.07931L21.2742 8.99509C22.1267 8.19486 22.8946 7.85337 23.8417 7.85337C25.8066 7.85337 27.4049 9.52081 27.4049 11.5702C27.4049 13.6198 25.8066 15.2873 23.8417 15.2873C22.3674 15.2873 21.0904 14.355 20.5515 12.9996L17.4278 16.2579C18.8787 18.4132 21.2634 19.7427 23.8417 19.7427C28.1618 19.7427 31.6762 16.0766 31.6762 11.5702C31.6762 7.06401 28.1618 3.39795 23.8417 3.39795Z" fill="#2998FF"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">Connecteam</span>
+            </div>
+
+            <!-- GoHighLevel -->
+            <div class="erp-slot group flex flex-col items-center gap-md w-[88px] sm:w-[100px]" data-erp-slot="7">
+              <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5L4 11.5h4.8v9h6.4v-9H20L12 2.5Z" fill="#188BF6"/>
+                  <path d="M8.8 14.5h6.4v6H8.8v-6Z" fill="#10B981"/>
+                  <path d="M12 2.5L7.6 7.5h8.8L12 2.5Z" fill="#F59E0B"/>
+                </svg>
+              </div>
+              <span class="font-headline font-medium text-[15px] sm:text-[16px] text-zinc-900 tracking-[-0.01em] whitespace-nowrap">GoHighLevel</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex flex-col items-center gap-xl">
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-[24px] sm:text-[28px] leading-[36px] text-black text-pretty max-w-2xl">An all inclusive business Intelligence platform.</p>
+
+          <div>
+            <span data-design-text-token="label-lg" class="inline-flex items-center justify-center px-[36px] py-[14px] rounded-full bg-zinc-50 border border-zinc-200 text-zinc-900 font-label text-[17px] font-medium whitespace-nowrap">Coming soon</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Subtle Scroll Cue -->
+    <button type="button" id="scroll-to-about" class="absolute bottom-xl left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 rounded-sm px-md py-xs cursor-pointer" aria-label="Scroll to about section" aria-expanded="false" aria-controls="about-section">
+      <span data-design-text-token="label-sm" class="font-label text-[16px] font-medium">About</span>
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </button>
+  </section>
+
+  <!-- Slide-up About Section (Section 2) -->
+  <section id="about-section" class="tv-slide-section fixed inset-0 z-20 bg-white border-t border-zinc-200 flex flex-col overflow-y-auto overscroll-contain pt-[64px]" aria-labelledby="about-section-title" aria-hidden="true" inert>
+    <div class="mt-[56px] mb-auto max-w-5xl w-full mx-auto px-xl pt-xl pb-3xl flex flex-col gap-3xl">
+
+      <!-- Centered Editorial Header -->
+      <div class="flex flex-col items-center gap-lg text-center max-w-3xl mx-auto">
+        <div class="flex items-center gap-sm text-[#2563eb]" aria-hidden="true">
+          <span class="w-8 h-[1px] bg-gradient-to-r from-transparent to-[#2563eb]/60"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] font-medium">About</span>
+          <span class="w-8 h-[1px] bg-gradient-to-l from-transparent to-[#2563eb]/60"></span>
+        </div>
+
+        <h2 id="about-section-title" data-design-text-token="headline-md" class="font-headline text-[34px] sm:text-[42px] leading-[1.15] tracking-[-0.03em] font-semibold text-black">Business Intelligence.</h2>
+
+        <p data-design-text-token="body-md" class="font-body text-[18px] sm:text-[20px] leading-[30px] text-zinc-600 text-pretty max-w-2xl">
+          OfficeDrive is a standalone high level platform that offers readily accessible information and functionality across staff and departments.
+        </p>
+      </div>
+
+      <!-- Open 3-Column Pillars (no heavy boxes) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2xl pt-lg">
+        <div class="border-t border-zinc-200 pt-xl flex flex-col gap-sm text-left">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-[12px] font-medium text-[#2563eb]">01</span>
+            <h3 class="font-headline text-[18px] font-semibold tracking-[-0.015em] text-black">Integration</h3>
+          </div>
+          <p class="font-body text-[15px] sm:text-[16px] leading-[25px] text-zinc-600 text-pretty">
+            OfficeDrive integrates seamlessly across existing business systems.
+          </p>
+        </div>
+
+        <div class="border-t border-zinc-200 pt-xl flex flex-col gap-sm text-left">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-[12px] font-medium text-[#2563eb]">02</span>
+            <h3 class="font-headline text-[18px] font-semibold tracking-[-0.015em] text-black">MDM</h3>
+          </div>
+          <p class="font-body text-[15px] sm:text-[16px] leading-[25px] text-zinc-600 text-pretty">
+            (Master Data Management) OfficeDrive reconstructs business information scattered across various ERP systems into a centralized ledger, allowing for seamless access of unified and organized business information across various departments.
+          </p>
+        </div>
+
+        <div class="border-t border-zinc-200 pt-xl flex flex-col gap-sm text-left">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-[12px] font-medium text-[#2563eb]">03</span>
+            <h3 class="font-headline text-[18px] font-semibold tracking-[-0.015em] text-black">Permissions</h3>
+          </div>
+          <p class="font-body text-[15px] sm:text-[16px] leading-[25px] text-zinc-600 text-pretty">
+            Grant users specialized permissions—what they can access and do.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p data-design-text-token="label-sm" class="font-label text-[14px] text-zinc-400 text-center px-xl pb-xl pt-md shrink-0">
+      © 2026 OfficeDrive Inc.
+    </p>
+  </section>
+
+  <!-- Overlay: Sign in -->
+  <aside id="signin-panel" class="tv-overlay tv-ambient-glow fixed inset-0 z-50 bg-white flex flex-col overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="signin-panel-title" aria-hidden="true" inert>
+    <header class="tv-header relative shrink-0 z-20 flex items-center justify-between gap-lg pl-md pr-xl md:pl-lg md:pr-3xl py-md">
+      <a href="#top" id="signin-home" class="inline-flex items-center text-dark-on-surface font-headline text-[19px] leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-on-surface focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
+        <span data-design-text-token="title-md"><span class="font-medium text-white">office</span><span class="font-medium text-[#60a5fa]">drive</span><span class="text-white">.</span></span>
+      </a>
+      <button type="button" id="signin-close" class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-white/10 bg-white/[0.03] text-dark-on-surface hover:bg-white/[0.08] hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-on-surface transition-colors duration-state-change whitespace-nowrap cursor-pointer" aria-label="Close sign in panel">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Close</span>
+      </button>
+    </header>
+
+    <div class="tv-overlay-body relative z-10 my-auto max-w-lg w-full mx-auto px-xl pt-2xl pb-[84px] flex flex-col items-center gap-2xl">
+      <div class="w-full p-3xl rounded-lg bg-zinc-50 border border-zinc-200 flex flex-col items-center gap-2xl text-center">
+        <div class="flex flex-col gap-md">
+          <h2 id="signin-panel-title" data-design-text-token="headline-md" class="font-headline text-[26px] sm:text-[28px] leading-[34px] font-semibold text-zinc-900">Sign in to OfficeDrive</h2>
+          <p data-design-text-token="body-md" class="font-body text-[17px] leading-[26px] text-zinc-600 text-pretty">
+            Continue with your Google account to access your workspace.
+          </p>
+        </div>
+
+        <button type="button" id="google-signin-btn" class="w-full inline-flex items-center justify-center gap-md px-xl py-lg rounded-full bg-white border border-zinc-300 text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-2 whitespace-nowrap">
+          <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-label text-[16px] font-medium">Sign in with Google</span>
+        </button>
+      </div>
+
+      <p data-design-text-token="label-sm" class="font-label text-[14px] text-zinc-500 text-center">
+        © 2026 OfficeDrive Inc.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const heroSection = document.getElementById("top");
+      const headerHome = document.getElementById("header-home");
+      const scrollToAbout = document.getElementById("scroll-to-about");
+      const aboutSection = document.getElementById("about-section");
+      const signinTrigger = document.getElementById("signin-trigger");
+      const signinPanel = document.getElementById("signin-panel");
+      const signinClose = document.getElementById("signin-close");
+      const signinHome = document.getElementById("signin-home");
+      const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      let focusTimer = null;
+      let slideLock = false;
+      let touchStartY = null;
+
+      function isSignInOpen() {
+        return !!(signinPanel && signinPanel.classList.contains("is-open"));
+      }
+
+      function isAboutOpen() {
+        return !!(aboutSection && aboutSection.classList.contains("is-open"));
+      }
+
+      function lockSlide() {
+        slideLock = true;
+        setTimeout(() => { slideLock = false; }, 520);
+      }
+
+      function openAbout() {
+        if (!aboutSection || isAboutOpen() || isSignInOpen()) return;
+        lockSlide();
+        aboutSection.scrollTop = 0;
+        aboutSection.inert = false;
+        aboutSection.classList.add("is-open");
+        aboutSection.setAttribute("aria-hidden", "false");
+        if (scrollToAbout) scrollToAbout.setAttribute("aria-expanded", "true");
+        if (heroSection) heroSection.inert = true;
+      }
+
+      function closeAbout() {
+        if (!aboutSection || !isAboutOpen() || isSignInOpen()) return;
+        lockSlide();
+        aboutSection.classList.remove("is-open");
+        aboutSection.setAttribute("aria-hidden", "true");
+        aboutSection.inert = true;
+        if (scrollToAbout) scrollToAbout.setAttribute("aria-expanded", "false");
+        if (heroSection) heroSection.inert = false;
+      }
+
+      if (headerHome) {
+        headerHome.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (isAboutOpen()) closeAbout();
+        });
+      }
+
+      if (scrollToAbout) {
+        scrollToAbout.addEventListener("click", (e) => {
+          e.preventDefault();
+          openAbout();
+        });
+      }
+
+      window.addEventListener("wheel", (event) => {
+        if (isSignInOpen() || slideLock) return;
+        if (event.deltaY > 24 && !isAboutOpen()) {
+          openAbout();
+        } else if (event.deltaY < -24 && isAboutOpen() && aboutSection.scrollTop <= 0) {
+          closeAbout();
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchstart", (event) => {
+        if (event.touches.length === 1) {
+          touchStartY = event.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", (event) => {
+        if (touchStartY === null || isSignInOpen() || slideLock) return;
+        const deltaY = touchStartY - event.changedTouches[0].clientY;
+        touchStartY = null;
+        if (deltaY > 40 && !isAboutOpen()) {
+          openAbout();
+        } else if (deltaY < -40 && isAboutOpen() && aboutSection.scrollTop <= 0) {
+          closeAbout();
+        }
+      }, { passive: true });
+
+      function openSignIn() {
+        if (!signinPanel) return;
+        clearTimeout(focusTimer);
+        signinPanel.inert = false;
+        signinPanel.classList.add("is-open");
+        signinPanel.setAttribute("aria-hidden", "false");
+        if (signinTrigger) signinTrigger.setAttribute("aria-expanded", "true");
+        if (heroSection) heroSection.inert = true;
+        if (aboutSection) aboutSection.inert = true;
+        if (signinClose) {
+          focusTimer = setTimeout(() => signinClose.focus({ preventScroll: true }), 180);
+        }
+      }
+
+      function closeSignIn() {
+        if (!signinPanel) return;
+        clearTimeout(focusTimer);
+        signinPanel.classList.remove("is-open");
+        signinPanel.setAttribute("aria-hidden", "true");
+        signinPanel.inert = true;
+        if (isAboutOpen()) {
+          if (aboutSection) aboutSection.inert = false;
+        } else {
+          if (heroSection) heroSection.inert = false;
+        }
+        if (signinTrigger) {
+          signinTrigger.setAttribute("aria-expanded", "false");
+          signinTrigger.focus({ preventScroll: true });
+        }
+      }
+
+      if (signinTrigger) signinTrigger.addEventListener("click", openSignIn);
+      if (signinClose) signinClose.addEventListener("click", closeSignIn);
+      if (signinHome) signinHome.addEventListener("click", (e) => { e.preventDefault(); closeSignIn(); });
+
+      document.addEventListener("keydown", (event) => {
+        if (isSignInOpen()) {
+          if (event.key === "Escape") {
+            closeSignIn();
+            return;
+          }
+          if (event.key === "Tab") {
+            const focusable = Array.from(signinPanel.querySelectorAll(focusableSelector));
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+          return;
+        }
+
+        if (!isAboutOpen() && (event.key === "ArrowDown" || event.key === "PageDown")) {
+          event.preventDefault();
+          openAbout();
+        } else if (isAboutOpen() && (event.key === "Escape" || ((event.key === "ArrowUp" || event.key === "PageUp") && aboutSection.scrollTop <= 0))) {
+          event.preventDefault();
+          closeAbout();
+        }
+      });
+
+      // Smoothly shuffle ERP & business software logos around OfficeDrive
+      const erpSlots = Array.from(document.querySelectorAll("[data-erp-slot]"));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (erpSlots.length > 0 && !prefersReducedMotion) {
+        const initialPlatforms = erpSlots.map((slot) => {
+          const iconBox = slot.firstElementChild;
+          const labelEl = slot.lastElementChild;
+          return {
+            name: labelEl ? labelEl.textContent.trim() : "",
+            svg: iconBox ? iconBox.innerHTML.trim() : ""
+          };
+        });
+
+        const extraPlatforms = [
+          {
+            name: "Workday",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 14.8C5.6 10.6 8.8 8.5 12 8.5s6.4 2.1 7.8 6.3" stroke="#005CB9" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="6.2" r="2.6" fill="#F58220"/><path d="M7.5 17.5h9" stroke="#005CB9" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/></svg>'
+          },
+          {
+            name: "Odoo",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8.8" cy="12" r="5" stroke="#714B67" stroke-width="3"/><circle cx="16.2" cy="12" r="4" stroke="#8F8F8F" stroke-width="2.6"/></svg>'
+          },
+          {
+            name: "Salesforce",
+            svg: '<svg class="w-14 h-11 sm:w-[70px] sm:h-14" viewBox="0 0 24 18" fill="#00A1E0" aria-hidden="true"><path d="M9.8 2.2a4.6 4.6 0 0 1 4.1 2.5 3.6 3.6 0 0 1 5.1 3.3c0 .2 0 .4-.1.6A3.4 3.4 0 0 1 18.2 15H6.1a4.1 4.1 0 0 1-.8-8.1A4.6 4.6 0 0 1 9.8 2.2Z"/></svg>'
+          },
+          {
+            name: "Sage",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.8 6.8c-1.1-1-2.8-1.5-4.7-1.5-2.7 0-4.6 1.3-4.6 3.3 0 2 1.7 2.8 4.6 3.3 2.7.5 4.4 1.3 4.4 3.4 0 2.2-2.1 3.6-5.1 3.6-2.1 0-4-.6-5.3-1.8" stroke="#00D639" stroke-width="3" stroke-linecap="round"/></svg>'
+          },
+          {
+            name: "Xero",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#13B5EA"/><path d="M7.6 9.2l2.8 2.8-2.8 2.8m8.8-5.6L13.6 12l2.8 2.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          },
+          {
+            name: "Gusto",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="#F45D48"/><path d="M15.2 10.6a3.4 3.4 0 1 0 0 2.8v3.1a3.2 3.2 0 0 1-5.8 1.4" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/></svg>'
+          },
+          {
+            name: "HubSpot",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="14.5" cy="12.5" r="4.2" stroke="#FF7A59" stroke-width="2.4"/><path d="M14.5 8.3V5.2M10.8 10.4L7.2 8.2M17.8 15.2l2.1 1.6" stroke="#FF7A59" stroke-width="2.2" stroke-linecap="round"/><circle cx="14.5" cy="4.2" r="1.7" fill="#FF7A59"/><circle cx="6.2" cy="7.6" r="2" fill="#FF7A59"/><circle cx="20.4" cy="17.2" r="1.5" fill="#FF7A59"/></svg>'
+          },
+          {
+            name: "Zoho",
+            svg: '<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="7" width="8.5" height="8.5" rx="2" transform="rotate(-8 6.75 11.25)" fill="#E42527"/><rect x="12.5" y="4.5" width="8.5" height="8.5" rx="2" transform="rotate(6 16.75 8.75)" fill="#089949"/><rect x="4.5" y="13.2" width="8" height="8" rx="2" transform="rotate(5 8.5 17.2)" fill="#226DB4"/><rect x="13.5" y="12.2" width="8" height="8" rx="2" transform="rotate(-6 17.5 16.2)" fill="#F9B21D"/></svg>'
+          }
+        ];
+
+        const platformSets = [initialPlatforms, extraPlatforms];
+        let currentSetIndex = 0;
+        let rollDirection = 1; // 1 = bottom-to-top, -1 = top-down
+        let isRollingBatch = false;
+
+        function shuffleAllSlots() {
+          if (document.hidden || isAboutOpen() || isSignInOpen() || isRollingBatch) return;
+          isRollingBatch = true;
+          currentSetIndex = (currentSetIndex + 1) % platformSets.length;
+          const nextSet = platformSets[currentSetIndex];
+          const baseRollUp = rollDirection === 1;
+          rollDirection *= -1;
+          const activeTransitions = [];
+
+          // Pass 1: prepare outgoing clones and stage incoming logos in opposite directions per alternating slot
+          erpSlots.forEach((slot, idx) => {
+            const next = nextSet[idx];
+            const iconBox = slot.children[0];
+            const labelEl = slot.children[1];
+            if (!next || !iconBox || !labelEl) return;
+
+            const slotRollsUp = idx % 2 === 0 ? baseRollUp : !baseRollUp;
+            const startOffset = slotRollsUp ? "translateY(120px)" : "translateY(-120px)";
+            const outgoingClass = slotRollsUp ? "is-rolling-up" : "is-rolling-down";
+
+            const outgoing = document.createElement("div");
+            outgoing.className = "erp-reel-layer erp-reel-outgoing";
+            outgoing.setAttribute("aria-hidden", "true");
+            outgoing.appendChild(iconBox.cloneNode(true));
+            outgoing.appendChild(labelEl.cloneNode(true));
+            slot.appendChild(outgoing);
+
+            iconBox.innerHTML = next.svg;
+            labelEl.textContent = next.name;
+            iconBox.style.transition = "none";
+            labelEl.style.transition = "none";
+            iconBox.style.transform = startOffset;
+            labelEl.style.transform = startOffset;
+            iconBox.style.opacity = "0.15";
+            labelEl.style.opacity = "0.15";
+
+            activeTransitions.push({ slot, outgoing, outgoingClass, iconBox, labelEl });
+          });
+
+          if (activeTransitions.length === 0) {
+            isRollingBatch = false;
+            return;
+          }
+
+          // Single reflow so all 8 slots start rolling on the exact same frame
+          void erpSlots[0].offsetWidth;
+
+          // Pass 2: roll all 8 slots in unison with alternating opposing directions
+          const reelTransition = "transform 420ms cubic-bezier(0.18, 1, 0.3, 1), opacity 300ms ease";
+          activeTransitions.forEach(({ outgoing, outgoingClass, iconBox, labelEl }) => {
+            outgoing.classList.add(outgoingClass);
+            iconBox.style.transition = reelTransition;
+            labelEl.style.transition = reelTransition;
+            iconBox.style.transform = "translateY(0)";
+            labelEl.style.transform = "translateY(0)";
+            iconBox.style.opacity = "1";
+            labelEl.style.opacity = "1";
+          });
+
+          window.setTimeout(() => {
+            activeTransitions.forEach(({ slot, outgoing, iconBox, labelEl }) => {
+              if (outgoing.parentNode === slot) {
+                slot.removeChild(outgoing);
+              }
+              iconBox.style.transition = "";
+              labelEl.style.transition = "";
+              iconBox.style.transform = "";
+              labelEl.style.transform = "";
+              iconBox.style.opacity = "";
+              labelEl.style.opacity = "";
+            });
+            isRollingBatch = false;
+          }, 450);
+        }
+
+        window.setInterval(shuffleAllSlots, 3200);
+      }
+
+    })();
+  </script>
+
+
+</body></html>
