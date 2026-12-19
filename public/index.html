@@ -2,11 +2,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OfficeDrive</title>
-  <meta name="claude:search" content="Coming-soon landing page for OfficeDrive, a platform that unifies records from ERP, accounting, payroll and CRM systems like SAP, NetSuite, QuickBooks and ADP into one ledger with plain-language access and permissions. A central folder mark with a hub stamp sits beside rolling software logos, above an early-access email signup, four feature points, a how-it-works flow from your tools to one ledger to your team, example plain-language questions, and a blue sign-up band. Clean white marketing splash page with a frosted white header carrying a blue hub mark beside the wordmark.">
-  <meta name="description" content="OfficeDrive unifies the records scattered across your ERP, accounting, payroll and CRM systems into one ledger. Plain language. Deterministic work.">
+  <meta name="claude:search" content="Coming-soon landing page for OfficeDrive, which brings the information spread across accounting, payroll, CRM and other office platforms into one ledger, ready to look up and act on. A folder mark with a hub stamp sits beside rolling software logos, above an early-access email signup, four feature points (integration, ledger, permissions, functionality), a how-it-works flow from your tools to one ledger to taking action, an example overdue-invoices view with action buttons, and a blue sign-up band. Clean white marketing page with a frosted header and blue hub mark.">
+  <meta name="description" content="OfficeDrive brings the information scattered across your ERP, accounting, payroll and CRM platforms into one place, ready to look up and act on.">
   <meta property="og:title" content="OfficeDrive">
-  <meta property="og:description" content="Your answers are here. A better approach to your business problems.">
+  <meta property="og:description" content="Your answers are here. Your accounting, payroll, CRM and other office platforms in one place. Find what you need and act on it without switching tools.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://officedrive.io/">
+  <meta property="og:site_name" content="OfficeDrive">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://officedrive.io/">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z' fill='%232563EB'/%3E%3Cpath d='M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z' fill='%2360A5FA'/%3E%3Cpath d='M7 11l5 3M17 11l-5 3M12 18v-4' stroke='white' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='14' r='2' fill='white'/%3E%3Ccircle cx='7' cy='11' r='1.2' fill='white'/%3E%3Ccircle cx='17' cy='11' r='1.2' fill='white'/%3E%3Ccircle cx='12' cy='18' r='1.2' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1811,9 +1815,9 @@ body {
 .od-about-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid #e4e4e7;background:#fff;color:#2563eb;box-shadow:0 1px 2px rgba(24,24,27,0.05)}
 .od-about-icon svg{width:22px;height:22px}
 /* Header brand: larger wordmark with the blue hub mark from the folder */
-.od-brand{gap:8px;font-size:24px}
-.od-brand-mark{width:30px;height:24px;flex-shrink:0}
-@media (min-width:640px){.od-brand{gap:10px;font-size:28px}.od-brand-mark{width:36px;height:29px}}
+.od-brand{gap:9px;font-size:24px;letter-spacing:-0.03em}
+.od-brand-mark{width:32px;height:27px;flex-shrink:0;margin-top:-1px}
+@media (min-width:640px){.od-brand{gap:11px;font-size:27px}.od-brand-mark{width:37px;height:31px}}
 /* Early-access form */
 .od-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .od-cta{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:480px}
@@ -1876,12 +1880,67 @@ body {
 .od-final .od-cta-status{color:#fff}
 .od-final .od-cta-status.is-error{color:#fee2e2}
 .od-final .od-cta-status.is-ok{color:#dcfce7}
-.od-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:8px;padding-top:24px;border-top:1px solid #e4e4e7;font-size:14px;color:#a1a1aa}
+.od-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:8px;padding-top:24px;border-top:1px solid #e4e4e7;font-size:14px;color:#71717a}
 .od-footer-brand{display:inline-flex;align-items:center;gap:8px;font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;font-weight:600;letter-spacing:-0.035em;border-radius:6px}
-.od-footer-brand .od-brand-mark{width:24px;height:19px}
+.od-footer-brand .od-brand-mark{width:24px;height:20px}
 .od-footer-brand:focus-visible{outline:2px solid #18181b;outline-offset:4px}
 /* Logo labels: smaller type where the slots are narrowest (84px) so long names like GoHighLevel fit */
 @media (min-width:1024px) and (max-width:1279px){.erp-slot > span,.erp-reel-outgoing > span{font-size:12.5px;letter-spacing:-0.01em}}
+/* Form note, footer links, answered example */
+.od-cta-note{margin-top:-8px;font-size:13px;color:#71717a}
+.od-cta-note a{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
+.od-final > p.od-cta-note{font-size:13px;margin-bottom:0;color:rgba(255,255,255,0.8)}
+.od-final .od-cta-note a{color:#fff}
+.od-footer-links{display:inline-flex;align-items:center;gap:20px}
+.od-footer-links a{color:#52525b}
+.od-footer-links a:hover{color:#18181b;text-decoration:underline}
+.od-ask-label--top{margin:0 0 12px}
+.od-ask-bar--asked{color:#18181b;font-weight:500}
+.od-ask-bar--asked{height:auto;min-height:56px;padding:12px 18px;border-radius:22px;line-height:1.35}
+.od-answer{margin-top:12px;padding:18px;background:#fff;border:1px solid #e4e4e7;border-radius:16px}
+.od-answer-lead{font-size:15px;line-height:1.5;color:#18181b}
+.od-answer-lead strong{font-weight:600}
+.od-answer-table{margin-top:12px;overflow-x:auto}
+.od-answer table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.od-answer th{padding:0 10px 8px 0;text-align:left;font-size:12.5px;font-weight:500;color:#71717a;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+.od-answer td{padding:9px 10px 9px 0;color:#27272a;border-bottom:1px solid #f4f4f5;white-space:nowrap}
+.od-answer tr:last-child td{border-bottom:0}
+.od-answer th:last-child,.od-answer td:last-child{text-align:right;padding-right:0}
+@media (max-width:420px){.od-answer th:nth-child(2),.od-answer td:nth-child(2){display:none}}
+/* In practice section */
+.od-points{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.od-points li{position:relative;padding-left:26px;font-size:16px;line-height:1.5;color:#3f3f46}
+.od-points li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:#dbeafe;box-shadow:inset 0 0 0 4px #2563eb}
+.od-view-head{display:flex;align-items:center;gap:12px}
+.od-view-logo{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:36px;height:36px;border-radius:10px;border:1px solid #e4e4e7;background:#fff}
+.od-view-logo svg{width:22px;height:22px}
+.od-view-title{font-size:16px;font-weight:600;letter-spacing:-0.01em;color:#09090b}
+.od-view-meta{font-size:13px;color:#71717a}
+.od-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #f4f4f5}
+.od-action{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:9999px;border:1px solid #e4e4e7;background:#fff;font-size:13.5px;font-weight:500;color:#27272a}
+.od-action--primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.od-view-list li{gap:12px}
+.od-view-list .od-view-logo{width:30px;height:30px;border-radius:8px}
+.od-view-list .od-view-logo svg{width:18px;height:18px}
+.od-view-name{flex:1;font-weight:500}
+.od-view-src{font-size:13px;color:#71717a}
+/* Phones: logos in one row that scrolls sideways instead of two tall rows */
+@media (max-width:639px){
+  #erp-row{flex-direction:row;flex-wrap:nowrap;gap:2px;width:calc(100% + 16px);margin-right:-16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-right:16px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+  #erp-row::-webkit-scrollbar{display:none}
+  #erp-row > div{flex-wrap:nowrap;gap:2px}
+  #erp-row .erp-slot{width:76px;flex-shrink:0;scroll-snap-align:start;gap:4px}
+  #erp-row .erp-slot > div:first-child{width:60px;height:60px}
+  #erp-row .erp-slot svg{max-width:46px;max-height:46px}
+  #erp-row .erp-slot > span,#erp-row .erp-reel-outgoing > span{font-size:12.5px}
+}
+/* First section fills exactly one screen; content sits centered, with a cue to scroll */
+.od-hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:36px;width:100%;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);padding-bottom:72px}
+@media (min-width:640px){.od-hero{gap:52px;min-height:calc(100vh - 56px - 8vh);min-height:calc(100svh - 56px - 8svh);padding-bottom:88px}}
+.od-hero-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;font-size:14px;font-weight:500;color:#71717a;border-radius:8px;transition:color 180ms}
+.od-hero-cue:hover{color:#18181b}
+.od-hero-cue:focus-visible{outline:2px solid #18181b;outline-offset:2px}
+.od-hero-cue svg{width:20px;height:20px}
   </style>
 </head>
 <body class="bg-white text-zinc-900 font-body antialiased selection:bg-blue-100 selection:text-zinc-950">
@@ -1889,7 +1948,7 @@ body {
   <!-- Header -->
   <header class="od-header fixed top-0 left-0 right-0 z-30 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]">
     <a href="#top" id="header-home" class="od-brand inline-flex items-center text-zinc-900 font-headline leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
-      <svg class="od-brand-mark" viewBox="4.5 8.5 15 12" fill="none" aria-hidden="true"><path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14" r="2.1" fill="#2563EB"/><circle cx="7" cy="11" r="1.4" fill="#2563EB"/><circle cx="17" cy="11" r="1.4" fill="#2563EB"/><circle cx="12" cy="18" r="1.4" fill="#2563EB"/></svg>
+      <svg class="od-brand-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg>
       <span data-design-text-token="title-md"><span class="font-semibold text-zinc-950">office</span><span class="font-semibold text-[#2563eb]">drive</span><span class="font-semibold text-zinc-950">.</span></span>
     </a>
 
@@ -1905,141 +1964,146 @@ body {
     <main class="relative z-10 max-w-7xl w-full mx-auto mb-auto flex flex-col items-center justify-center text-left">
       <div class="flex flex-col items-start gap-[36px] sm:gap-[52px] w-full max-w-[1220px] mx-auto">
 
-        <h1 class="font-headline font-semibold text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-zinc-950 text-balance max-w-3xl">Your answers are here.</h1>
+        <div class="od-hero">
+          <h1 class="font-headline font-semibold text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.06] tracking-[-0.035em] text-zinc-950 text-balance max-w-3xl">Your answers are here.</h1>
 
-        <!-- ERP & Business Software Row with OfficeDrive Bridge -->
-        <div class="w-full flex flex-col md:flex-row items-start md:items-center justify-start gap-xl md:gap-0" role="region" aria-label="Connected software systems bridged by OfficeDrive">
+          <!-- ERP & Business Software Row with OfficeDrive Bridge -->
+          <div class="w-full flex flex-col md:flex-row items-start md:items-center justify-start gap-xl md:gap-0" role="region" aria-label="Connected software systems bridged by OfficeDrive">
 
-          <!-- OfficeDrive Folder -->
-          <div class="flex flex-col items-center gap-0 shrink-0 md:mr-2xl lg:mr-0">
-            <div class="w-[136px] h-[112px] sm:w-[172px] sm:h-[144px] flex items-center justify-center">
-              <svg class="w-[128px] h-[128px] sm:w-[164px] sm:h-[164px] drop-shadow-[0_14px_28px_rgba(37,99,235,0.24)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/>
-                <path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/>
-                <path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
-                <circle cx="12" cy="14" r="1.9" fill="#FFFFFF"/>
-                <circle cx="7" cy="11" r="1.1" fill="#FFFFFF"/>
-                <circle cx="17" cy="11" r="1.1" fill="#FFFFFF"/>
-                <circle cx="12" cy="18" r="1.1" fill="#FFFFFF"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Bridge Connector -->
-          <div class="hidden lg:flex items-center relative w-10 xl:w-14 h-[144px] shrink-0 mx-md overflow-hidden" aria-hidden="true">
-            <div class="od-wire od-wire-rev"></div>
-          </div>
-
-          <!-- Connected Software -->
-          <div class="flex flex-col lg:flex-row items-start gap-md lg:gap-sm xl:gap-md">
-            <!-- Software Group A -->
-            <div class="flex flex-wrap sm:flex-nowrap items-center justify-start gap-md lg:gap-sm xl:gap-md">
-              <!-- SAP -->
-              <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="0">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-16 h-16 sm:w-[76px] sm:h-[76px]" viewBox="0 0 24 24" fill="#0FAAFF" aria-hidden="true">
-                    <path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/>
-                  </svg>
-                </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">SAP</span>
-              </div>
-
-              <!-- NetSuite -->
-              <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="1">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M2.5 2.5h9.2v4.2H6.7v14.8H2.5V2.5Z" fill="#18181B"/>
-                    <path d="M21.5 21.5h-9.2v-4.2h5V2.5h4.2v19Z" fill="#38BDF8"/>
-                    <path d="M6.7 2.5h4.5l6.1 14.8v4.2h-4.5L6.7 6.7V2.5Z" fill="#2563EB"/>
-                  </svg>
-                </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">NetSuite</span>
-              </div>
-
-              <!-- Dynamics 365 -->
-              <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="2">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true">
-                    <path d="M4.59 7.41l4.94 3.54L4.59 24zm0-7.41v6.36l9.53 5.29 4.59-3.52zm0 24l14.82-8.47v-6.7Z"/>
-                  </svg>
-                </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">Dynamics</span>
-              </div>
-
-              <!-- Oracle -->
-              <div class="erp-slot group hidden sm:flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="3">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-14 h-11 sm:w-[72px] sm:h-14" viewBox="0 0 32 24" fill="#F80000" aria-hidden="true">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10 4h12a8 8 0 0 1 0 16H10A8 8 0 0 1 10 4Zm0 3.5a4.5 4.5 0 0 0 0 9h12a4.5 4.5 0 0 0 0-9H10Z"/>
-                  </svg>
-                </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">Oracle</span>
+            <!-- OfficeDrive Folder -->
+            <div class="flex flex-col items-center gap-0 shrink-0 md:mr-2xl lg:mr-0">
+              <div class="w-[136px] h-[112px] sm:w-[172px] sm:h-[144px] flex items-center justify-center">
+                <svg class="w-[128px] h-[128px] sm:w-[164px] sm:h-[164px] drop-shadow-[0_14px_28px_rgba(37,99,235,0.24)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/>
+                  <path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/>
+                  <path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                  <circle cx="12" cy="14" r="1.9" fill="#FFFFFF"/>
+                  <circle cx="7" cy="11" r="1.1" fill="#FFFFFF"/>
+                  <circle cx="17" cy="11" r="1.1" fill="#FFFFFF"/>
+                  <circle cx="12" cy="18" r="1.1" fill="#FFFFFF"/>
+                </svg>
               </div>
             </div>
 
-            <!-- Software Group B -->
-            <div class="flex flex-wrap sm:flex-nowrap items-center justify-start gap-md lg:gap-sm xl:gap-md">
-              <!-- QuickBooks -->
-              <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="4">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="#2CA01C" aria-hidden="true">
-                    <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/>
-                  </svg>
+            <!-- Bridge Connector -->
+            <div class="hidden lg:flex items-center relative w-10 xl:w-14 h-[144px] shrink-0 mx-md overflow-hidden" aria-hidden="true">
+              <div class="od-wire od-wire-rev"></div>
+            </div>
+
+            <!-- Connected Software -->
+            <div id="erp-row" class="flex flex-col lg:flex-row items-start gap-md lg:gap-sm xl:gap-md">
+              <!-- Software Group A -->
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-start gap-md lg:gap-sm xl:gap-md">
+                <!-- SAP -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="0">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-16 h-16 sm:w-[76px] sm:h-[76px]" viewBox="0 0 24 24" fill="#0FAAFF" aria-hidden="true">
+                      <path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">SAP</span>
                 </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">QuickBooks</span>
+
+                <!-- NetSuite -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="1">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M2.5 2.5h9.2v4.2H6.7v14.8H2.5V2.5Z" fill="#18181B"/>
+                      <path d="M21.5 21.5h-9.2v-4.2h5V2.5h4.2v19Z" fill="#38BDF8"/>
+                      <path d="M6.7 2.5h4.5l6.1 14.8v4.2h-4.5L6.7 6.7V2.5Z" fill="#2563EB"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">NetSuite</span>
+                </div>
+
+                <!-- Dynamics 365 -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="2">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true">
+                      <path d="M4.59 7.41l4.94 3.54L4.59 24zm0-7.41v6.36l9.53 5.29 4.59-3.52zm0 24l14.82-8.47v-6.7Z"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">Dynamics</span>
+                </div>
+
+                <!-- Oracle -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="3">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-14 h-11 sm:w-[72px] sm:h-14" viewBox="0 0 32 24" fill="#F80000" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M10 4h12a8 8 0 0 1 0 16H10A8 8 0 0 1 10 4Zm0 3.5a4.5 4.5 0 0 0 0 9h12a4.5 4.5 0 0 0 0-9H10Z"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">Oracle</span>
+                </div>
               </div>
 
-              <!-- ADP -->
-              <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="5">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-14 h-14 sm:w-[72px] sm:h-[72px]" viewBox="0 0 24 24" fill="#EF4444" aria-hidden="true">
-                    <path d="M15.08584 11.9999a3.13031 3.13031 0 0 1-3.12003 3.12002h-1.2v-1.37144h1.2a1.74859 1.74859 0 1 0 0-3.49717h-1.2V8.87987h1.2a3.13031 3.13031 0 0 1 3.12003 3.12002M8.43436 8.87987v2.53716H6.27434l-.78858 1.37144H9.8058v-3.9086Zm15.56584 1.9543a4.28575 4.28575 0 0 1-4.28575 4.28575v2.33145h-3.70289V15.6342a5.36233 5.36233 0 0 1-4.08003 1.81716H8.43436v-2.33145H5.69148l-1.37144 2.33145H0L6.34291 6.54842h5.6229a5.59548 5.59548 0 0 1 4.08004 1.81716V6.54842h3.70289a4.2789 4.2789 0 0 1 4.25146 4.28575m-12.03439 5.24576a4.09032 4.09032 0 0 0 3.7029-2.33145h1.74858v2.33145h.96v-2.33145h1.37145a2.91088 2.91088 0 0 0 2.9143-2.91431 2.94174 2.94174 0 0 0-2.94859-2.91431H17.383v3.49717h-1.37144a4.11432 4.11432 0 0 0-4.04575-3.49717H7.16577l-4.76575 8.16007h1.13144l1.37144-2.33145h4.9029v2.33145zm7.74864-7.20006h-1.37144v1.37144h1.37144a.57943.57943 0 0 1 .58286.58286.6.6 0 0 1-.58286.58286h-1.37144v1.37144h1.37144a1.9543 1.9543 0 0 0 1.9543-1.9543 1.97487 1.97487 0 0 0-1.9543-1.9543"/>
-                  </svg>
+              <!-- Software Group B -->
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-start gap-md lg:gap-sm xl:gap-md">
+                <!-- QuickBooks -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="4">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="#2CA01C" aria-hidden="true">
+                      <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">QuickBooks</span>
                 </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">ADP</span>
-              </div>
 
-              <!-- Connecteam -->
-              <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="6">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-14 h-9 sm:w-[72px] sm:h-11" viewBox="0 3 32 17" fill="none" aria-hidden="true">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M23.8417 3.39795C21.6957 3.39795 19.6191 4.33475 18.1425 5.96835L10.5178 13.9584C9.73662 14.7675 8.75868 15.2316 7.83474 15.2316C5.86987 15.2316 4.27136 13.5643 4.27136 11.5146C4.27136 9.46514 5.86987 7.79772 7.83474 7.79772C8.80612 7.79772 9.72512 8.21715 10.389 8.92972L13.4376 5.81384C11.9719 4.25155 9.94643 3.34229 7.83474 3.34229C3.51462 3.34229 0 7.00834 0 11.5146C0 16.021 3.51462 19.687 7.83474 19.687C9.81594 19.687 11.6899 18.8784 13.2882 17.3411L13.295 17.3483L13.5528 17.0772C13.5978 17.0307 13.6427 16.9835 13.6873 16.9358L21.1843 9.07931L21.2742 8.99509C22.1267 8.19486 22.8946 7.85337 23.8417 7.85337C25.8066 7.85337 27.4049 9.52081 27.4049 11.5702C27.4049 13.6198 25.8066 15.2873 23.8417 15.2873C22.3674 15.2873 21.0904 14.355 20.5515 12.9996L17.4278 16.2579C18.8787 18.4132 21.2634 19.7427 23.8417 19.7427C28.1618 19.7427 31.6762 16.0766 31.6762 11.5702C31.6762 7.06401 28.1618 3.39795 23.8417 3.39795Z" fill="#2998FF"/>
-                  </svg>
+                <!-- ADP -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="5">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-14 h-14 sm:w-[72px] sm:h-[72px]" viewBox="0 0 24 24" fill="#EF4444" aria-hidden="true">
+                      <path d="M15.08584 11.9999a3.13031 3.13031 0 0 1-3.12003 3.12002h-1.2v-1.37144h1.2a1.74859 1.74859 0 1 0 0-3.49717h-1.2V8.87987h1.2a3.13031 3.13031 0 0 1 3.12003 3.12002M8.43436 8.87987v2.53716H6.27434l-.78858 1.37144H9.8058v-3.9086Zm15.56584 1.9543a4.28575 4.28575 0 0 1-4.28575 4.28575v2.33145h-3.70289V15.6342a5.36233 5.36233 0 0 1-4.08003 1.81716H8.43436v-2.33145H5.69148l-1.37144 2.33145H0L6.34291 6.54842h5.6229a5.59548 5.59548 0 0 1 4.08004 1.81716V6.54842h3.70289a4.2789 4.2789 0 0 1 4.25146 4.28575m-12.03439 5.24576a4.09032 4.09032 0 0 0 3.7029-2.33145h1.74858v2.33145h.96v-2.33145h1.37145a2.91088 2.91088 0 0 0 2.9143-2.91431 2.94174 2.94174 0 0 0-2.94859-2.91431H17.383v3.49717h-1.37144a4.11432 4.11432 0 0 0-4.04575-3.49717H7.16577l-4.76575 8.16007h1.13144l1.37144-2.33145h4.9029v2.33145zm7.74864-7.20006h-1.37144v1.37144h1.37144a.57943.57943 0 0 1 .58286.58286.6.6 0 0 1-.58286.58286h-1.37144v1.37144h1.37144a1.9543 1.9543 0 0 0 1.9543-1.9543 1.97487 1.97487 0 0 0-1.9543-1.9543"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">ADP</span>
                 </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">Connecteam</span>
-              </div>
 
-              <!-- GoHighLevel -->
-              <div class="erp-slot group hidden sm:flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="7">
-                <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
-                  <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 2.5L4 11.5h4.8v9h6.4v-9H20L12 2.5Z" fill="#188BF6"/>
-                    <path d="M8.8 14.5h6.4v6H8.8v-6Z" fill="#10B981"/>
-                    <path d="M12 2.5L7.6 7.5h8.8L12 2.5Z" fill="#F59E0B"/>
-                  </svg>
+                <!-- Connecteam -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="6">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-14 h-9 sm:w-[72px] sm:h-11" viewBox="0 3 32 17" fill="none" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M23.8417 3.39795C21.6957 3.39795 19.6191 4.33475 18.1425 5.96835L10.5178 13.9584C9.73662 14.7675 8.75868 15.2316 7.83474 15.2316C5.86987 15.2316 4.27136 13.5643 4.27136 11.5146C4.27136 9.46514 5.86987 7.79772 7.83474 7.79772C8.80612 7.79772 9.72512 8.21715 10.389 8.92972L13.4376 5.81384C11.9719 4.25155 9.94643 3.34229 7.83474 3.34229C3.51462 3.34229 0 7.00834 0 11.5146C0 16.021 3.51462 19.687 7.83474 19.687C9.81594 19.687 11.6899 18.8784 13.2882 17.3411L13.295 17.3483L13.5528 17.0772C13.5978 17.0307 13.6427 16.9835 13.6873 16.9358L21.1843 9.07931L21.2742 8.99509C22.1267 8.19486 22.8946 7.85337 23.8417 7.85337C25.8066 7.85337 27.4049 9.52081 27.4049 11.5702C27.4049 13.6198 25.8066 15.2873 23.8417 15.2873C22.3674 15.2873 21.0904 14.355 20.5515 12.9996L17.4278 16.2579C18.8787 18.4132 21.2634 19.7427 23.8417 19.7427C28.1618 19.7427 31.6762 16.0766 31.6762 11.5702C31.6762 7.06401 28.1618 3.39795 23.8417 3.39795Z" fill="#2998FF"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">Connecteam</span>
                 </div>
-                <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">GoHighLevel</span>
+
+                <!-- GoHighLevel -->
+                <div class="erp-slot group flex flex-col items-center gap-sm w-[88px] sm:w-[100px] lg:w-[84px] xl:w-[100px]" data-erp-slot="7">
+                  <div class="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity duration-state-change">
+                    <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 2.5L4 11.5h4.8v9h6.4v-9H20L12 2.5Z" fill="#188BF6"/>
+                      <path d="M8.8 14.5h6.4v6H8.8v-6Z" fill="#10B981"/>
+                      <path d="M12 2.5L7.6 7.5h8.8L12 2.5Z" fill="#F59E0B"/>
+                    </svg>
+                  </div>
+                  <span class="font-label font-medium text-[13.5px] sm:text-[14.5px] text-zinc-500 tracking-[-0.005em] whitespace-nowrap transition-colors duration-state-change group-hover:text-zinc-900">GoHighLevel</span>
+                </div>
               </div>
             </div>
           </div>
+
+          <div class="flex flex-col items-start gap-lg sm:gap-xl">
+            <p class="font-body text-[17px] sm:text-[20px] leading-[1.5] tracking-[-0.01em] text-zinc-500 text-pretty max-w-2xl">Your accounting, payroll, CRM and other office platforms in one place. Find what you need and act on it without switching tools.</p>
+            <form class="od-cta" data-waitlist method="post" action="/api/waitlist" novalidate>
+              <label for="early-email" class="od-sr">Work email</label>
+              <input id="early-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" required>
+              <span class="od-hp" aria-hidden="true"><label for="early-company">Company</label><input id="early-company" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></span>
+              <button type="submit">Get early access</button>
+            </form>
+            <p id="early-status" class="od-cta-status" role="status" aria-live="polite"></p>
+            <p class="od-cta-note">We only use your email to tell you about OfficeDrive. <a href="privacy.html">Privacy</a></p>
+            <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]">
+              <span class="relative flex w-1.5 h-1.5" aria-hidden="true"><span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] opacity-50"></span><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span></span>
+              Coming soon
+            </span>
+          </div>
+          <a href="#features" class="od-hero-cue" data-scroll-to="features"><span>Learn more</span><svg class="od-bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
         </div>
 
-        <div class="flex flex-col items-start gap-lg sm:gap-xl">
-          <p class="font-body text-[17px] sm:text-[20px] leading-[1.5] tracking-[-0.01em] text-zinc-500">A better approach to your business problems.</p>
-          <form class="od-cta" data-waitlist novalidate>
-            <label for="early-email" class="od-sr">Work email</label>
-            <input id="early-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" required>
-            <span class="od-hp" aria-hidden="true"><label for="early-company">Company</label><input id="early-company" name="company" type="text" tabindex="-1" autocomplete="off"></span>
-            <button type="submit">Get early access</button>
-          </form>
-          <p id="early-status" class="od-cta-status" role="status" aria-live="polite"></p>
-          <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]">
-            <span class="relative flex w-1.5 h-1.5" aria-hidden="true"><span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] opacity-50"></span><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span></span>
-            Coming soon
-          </span>
-        </div>
-
-        <div class="w-full grid pt-md grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2xl">
+        <h2 class="od-sr">What OfficeDrive does</h2>
+        <div id="features" class="w-full grid pt-md grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2xl">
           <div class="flex flex-col items-start gap-md text-left">
             <span class="od-about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5"/></svg></span>
             <h3 class="font-headline text-[17px] font-semibold tracking-[-0.015em] text-zinc-950">Integration</h3>
@@ -2067,7 +2131,7 @@ body {
           <div class="od-band-head">
             <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]"><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]" aria-hidden="true"></span>How it works</span>
             <h2 id="how-title" class="od-h2">One source of truth.</h2>
-            <p class="od-lead">OfficeDrive sits above the systems you already run and gives every person and department the same organized information, asked for in plain language and carried out as deterministic work.</p>
+            <p class="od-lead">OfficeDrive sits above the platforms you already run and keeps their information organized in one ledger, so it is ready to look up and act on the moment you need it.</p>
           </div>
           <div class="od-flow">
             <div class="od-card">
@@ -2079,31 +2143,53 @@ body {
             <div class="od-card od-card--main">
               <div class="od-card-icon od-card-icon--folder"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.9" fill="#FFFFFF"/><circle cx="7" cy="11" r="1.1" fill="#FFFFFF"/><circle cx="17" cy="11" r="1.1" fill="#FFFFFF"/><circle cx="12" cy="18" r="1.1" fill="#FFFFFF"/></svg></div>
               <h3>One ledger</h3>
-              <p>Their records are rebuilt into one centralized ledger, so every department works from the same data.</p>
+              <p>Their records are rebuilt into one centralized ledger, so the latest information is always in one place.</p>
             </div>
             <div class="od-flow-wire" aria-hidden="true"><div class="od-wire"></div></div>
             <div class="od-card">
-              <div class="od-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2a4.6 4.6 0 0 1 5.5 4.3"/></svg></div>
-              <h3>Your team asks</h3>
-              <p>People ask in plain language and see only what they're allowed to see.</p>
+              <div class="od-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg></div>
+              <h3>Act on it</h3>
+              <p>Follow up, update a record or start a workflow across platforms from the same place, with permissions deciding who can do what.</p>
             </div>
           </div>
         </section>
 
-        <!-- Plain language -->
-        <section id="ask" class="od-band od-ask" aria-labelledby="ask-title">
+        <!-- In practice: one view, ready to act on -->
+        <section id="in-practice" class="od-band od-ask" aria-labelledby="practice-title">
           <div class="od-band-head">
-            <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]"><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]" aria-hidden="true"></span>Plain language</span>
-            <h2 id="ask-title" class="od-h2">Ask it like you'd ask a colleague.</h2>
-            <p class="od-lead">Type a question and OfficeDrive answers from the same records every department uses, then carries out the work step by step.</p>
+            <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]"><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]" aria-hidden="true"></span>In practice</span>
+            <h2 id="practice-title" class="od-h2">See it. Act on it.</h2>
+            <p class="od-lead">Pull up what you need from any connected platform and take the next step right there, without logging in and out of five different tools.</p>
+            <ul class="od-points">
+              <li>Information from every platform, organized in one ledger</li>
+              <li>Always current, with the history of every change</li>
+              <li>Actions run through the platform that owns the record</li>
+            </ul>
           </div>
           <div class="od-ask-panel">
-            <div class="od-ask-bar" aria-hidden="true">
-              <svg class="od-brand-mark" viewBox="4.5 8.5 15 12" fill="none" aria-hidden="true"><path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14" r="2.1" fill="#2563EB"/><circle cx="7" cy="11" r="1.4" fill="#2563EB"/><circle cx="17" cy="11" r="1.4" fill="#2563EB"/><circle cx="12" cy="18" r="1.4" fill="#2563EB"/></svg>
-              <span>Ask OfficeDrive…</span>
+            <p class="od-ask-label od-ask-label--top">Example · sample data</p>
+            <div class="od-answer">
+              <div class="od-view-head">
+                <span class="od-view-logo"><svg viewBox="0 0 24 24" fill="#2CA01C" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/></svg></span>
+                <div>
+                  <p class="od-view-title">Overdue invoices</p>
+                  <p class="od-view-meta">From QuickBooks · 3 invoices · $8,420</p>
+                </div>
+              </div>
+              <div class="od-answer-table">
+                <table>
+                  <thead><tr><th>Customer</th><th>Invoice</th><th>Overdue</th><th>Amount</th></tr></thead>
+                  <tbody><tr><td>Harbor Dental</td><td>INV-1042</td><td>47 days</td><td>$3,150</td></tr><tr><td>Northside Gym</td><td>INV-1038</td><td>52 days</td><td>$2,870</td></tr><tr><td>Maple Realty</td><td>INV-1051</td><td>34 days</td><td>$2,400</td></tr></tbody>
+                </table>
+              </div>
+              <div class="od-actions" aria-hidden="true">
+                <span class="od-action od-action--primary">Send reminders</span>
+                <span class="od-action">Assign follow-up</span>
+                <span class="od-action">Export</span>
+              </div>
             </div>
-            <p class="od-ask-label">Example questions</p>
-            <ul class="od-ask-list"><li><span class="od-q-dot" aria-hidden="true"></span>Which invoices are more than 30 days overdue?</li><li><span class="od-q-dot" aria-hidden="true"></span>How many hours did the field team log last week?</li><li><span class="od-q-dot" aria-hidden="true"></span>Which customers haven't paid since their last visit?</li><li><span class="od-q-dot" aria-hidden="true"></span>What changed in payroll this month?</li></ul>
+            <p class="od-ask-label">Also one click away</p>
+            <ul class="od-ask-list od-view-list"><li><span class="od-view-logo"><svg viewBox="0 3 32 17" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.8417 3.39795C21.6957 3.39795 19.6191 4.33475 18.1425 5.96835L10.5178 13.9584C9.73662 14.7675 8.75868 15.2316 7.83474 15.2316C5.86987 15.2316 4.27136 13.5643 4.27136 11.5146C4.27136 9.46514 5.86987 7.79772 7.83474 7.79772C8.80612 7.79772 9.72512 8.21715 10.389 8.92972L13.4376 5.81384C11.9719 4.25155 9.94643 3.34229 7.83474 3.34229C3.51462 3.34229 0 7.00834 0 11.5146C0 16.021 3.51462 19.687 7.83474 19.687C9.81594 19.687 11.6899 18.8784 13.2882 17.3411L13.295 17.3483L13.5528 17.0772C13.5978 17.0307 13.6427 16.9835 13.6873 16.9358L21.1843 9.07931L21.2742 8.99509C22.1267 8.19486 22.8946 7.85337 23.8417 7.85337C25.8066 7.85337 27.4049 9.52081 27.4049 11.5702C27.4049 13.6198 25.8066 15.2873 23.8417 15.2873C22.3674 15.2873 21.0904 14.355 20.5515 12.9996L17.4278 16.2579C18.8787 18.4132 21.2634 19.7427 23.8417 19.7427C28.1618 19.7427 31.6762 16.0766 31.6762 11.5702C31.6762 7.06401 28.1618 3.39795 23.8417 3.39795Z" fill="#2998FF"/></svg></span><span class="od-view-name">Hours logged last week</span><span class="od-view-src">Connecteam</span></li><li><span class="od-view-logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4 11.5h4.8v9h6.4v-9H20L12 2.5Z" fill="#188BF6"/><path d="M8.8 14.5h6.4v6H8.8v-6Z" fill="#10B981"/><path d="M12 2.5L7.6 7.5h8.8L12 2.5Z" fill="#F59E0B"/></svg></span><span class="od-view-name">Leads with no follow-up</span><span class="od-view-src">GoHighLevel</span></li></ul>
           </div>
         </section>
 
@@ -2111,18 +2197,19 @@ body {
         <section id="early-access-band" class="od-final" aria-labelledby="final-title">
           <h2 id="final-title">Be among the first to use OfficeDrive.</h2>
           <p>Leave your work email and we'll let you know when it opens.</p>
-          <form class="od-cta od-cta--dark" data-waitlist novalidate>
+          <form class="od-cta od-cta--dark" data-waitlist method="post" action="/api/waitlist" novalidate>
             <label for="final-email" class="od-sr">Work email</label>
             <input id="final-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" required>
-            <span class="od-hp" aria-hidden="true"><label for="final-company">Company</label><input id="final-company" name="company" type="text" tabindex="-1" autocomplete="off"></span>
+            <span class="od-hp" aria-hidden="true"><label for="final-company">Company</label><input id="final-company" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></span>
             <button type="submit">Get early access</button>
           </form>
           <p id="final-status" class="od-cta-status" role="status" aria-live="polite"></p>
+          <p class="od-cta-note">We only use your email to tell you about OfficeDrive. <a href="privacy.html">Privacy</a></p>
         </section>
 
         <footer class="od-footer">
-          <a href="#top" class="od-footer-brand" data-to-top aria-label="Back to top"><svg class="od-brand-mark" viewBox="4.5 8.5 15 12" fill="none" aria-hidden="true"><path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14" r="2.1" fill="#2563EB"/><circle cx="7" cy="11" r="1.4" fill="#2563EB"/><circle cx="17" cy="11" r="1.4" fill="#2563EB"/><circle cx="12" cy="18" r="1.4" fill="#2563EB"/></svg><span><span class="text-zinc-950">office</span><span class="text-[#2563eb]">drive</span><span class="text-zinc-950">.</span></span></a>
-          <span class="od-footer-copy">© 2026 OfficeDrive Inc.</span>
+          <a href="#top" class="od-footer-brand" data-to-top aria-label="Back to top"><svg class="od-brand-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg><span><span class="text-zinc-950">office</span><span class="text-[#2563eb]">drive</span><span class="text-zinc-950">.</span></span></a>
+          <span class="od-footer-links"><a href="privacy.html">Privacy</a><span class="od-footer-copy">© 2026 OfficeDrive Inc.</span></span>
         </footer>
         </div>
       </div>
@@ -2134,7 +2221,7 @@ body {
   <aside id="signin-panel" class="od-overlay fixed inset-0 z-50 bg-white flex flex-col overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="signin-panel-title" aria-hidden="true" inert>
     <header class="od-header relative shrink-0 z-20 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]">
       <a href="#top" id="signin-home" class="od-brand inline-flex items-center text-zinc-900 font-headline leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
-        <svg class="od-brand-mark" viewBox="4.5 8.5 15 12" fill="none" aria-hidden="true"><path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14" r="2.1" fill="#2563EB"/><circle cx="7" cy="11" r="1.4" fill="#2563EB"/><circle cx="17" cy="11" r="1.4" fill="#2563EB"/><circle cx="12" cy="18" r="1.4" fill="#2563EB"/></svg>
+        <svg class="od-brand-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg>
         <span data-design-text-token="title-md"><span class="font-semibold text-zinc-950">office</span><span class="font-semibold text-[#2563eb]">drive</span><span class="font-semibold text-zinc-950">.</span></span>
       </a>
       <button type="button" id="signin-close" class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50 hover:border-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 transition-colors duration-state-change whitespace-nowrap cursor-pointer" aria-label="Close sign in panel">
@@ -2190,6 +2277,13 @@ body {
       };
       if (headerHome) headerHome.addEventListener("click", toTop);
       document.querySelectorAll("[data-to-top]").forEach((a) => a.addEventListener("click", toTop));
+      document.querySelectorAll("[data-scroll-to]").forEach((a) => a.addEventListener("click", (e) => {
+        const target = document.getElementById(a.dataset.scrollTo);
+        if (!target || !heroSection) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top - heroSection.getBoundingClientRect().top + heroSection.scrollTop - 88;
+        heroSection.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }));
 
       function openSignIn() {
         if (!signinPanel) return;
