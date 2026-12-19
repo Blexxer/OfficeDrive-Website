@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OfficeDrive</title>
+  <title>OfficeDrive · Master data management</title>
   <meta name="claude:search" content="Coming-soon landing page for OfficeDrive, which brings the information spread across accounting, payroll, CRM and other office platforms into one ledger, ready to look up and act on. A folder mark with a hub stamp sits beside rolling software logos, above an early-access email signup, four feature points (integration, ledger, permissions, functionality), a how-it-works flow from your tools to one ledger to taking action, an example overdue-invoices view with action buttons, and a blue sign-up band. Clean white marketing page with a frosted header and blue hub mark.">
   <meta name="description" content="OfficeDrive brings the information scattered across your ERP, accounting, payroll and CRM platforms into one place, ready to look up and act on.">
-  <meta property="og:title" content="OfficeDrive">
-  <meta property="og:description" content="Master data management. Your accounting, payroll and other information all in one place.">
+  <meta property="og:title" content="OfficeDrive · Master data management">
+  <meta property="og:description" content="Master data management. Your enterprise stack, all in one place.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://officedrive.io/">
   <meta property="og:site_name" content="OfficeDrive">
@@ -1371,20 +1371,6 @@ body {
   }
 }
 
-.od-bob {
-  animation: od-bob 2.4s ease-in-out infinite;
-}
-
-@keyframes od-bob {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(3px);
-  }
-}
-
 .od-slide-section {
   transform: translateY(-100%);
   visibility: hidden;
@@ -1467,8 +1453,7 @@ body {
     transition: none;
   }
 
-  .od-wire::after,
-  .od-bob {
+  .od-wire::after {
     animation: none;
   }
 
@@ -1812,8 +1797,6 @@ body {
 }
 
 /* About pillars: icon tiles in the same white, bordered, soft-shadow style as the hero pill */
-.od-about-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid #e4e4e7;background:#fff;color:#2563eb;box-shadow:0 1px 2px rgba(24,24,27,0.05)}
-.od-about-icon svg{width:22px;height:22px}
 /* Header brand: larger wordmark with the blue hub mark from the folder */
 .od-brand{gap:9px;font-size:24px;letter-spacing:-0.03em}
 .od-brand-mark{width:32px;height:27px;flex-shrink:0;margin-top:-1px}
@@ -1847,8 +1830,6 @@ body {
 @media (min-width:640px){.od-lead{font-size:19px}}
 .od-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}
 @media (min-width:1024px){.od-flow{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:0}}
-.od-flow-wire{display:none}
-@media (min-width:1024px){.od-flow-wire{display:flex;align-items:center;padding:0 6px}}
 .od-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;padding:24px;background:#fff;border:1px solid #e4e4e7;border-radius:18px;box-shadow:0 1px 2px rgba(24,24,27,0.05)}
 .od-card--main{border-color:rgba(37,99,235,0.35);box-shadow:0 14px 32px rgba(37,99,235,0.12)}
 .od-card h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;font-weight:600;letter-spacing:-0.015em;color:#09090b;margin-top:6px}
@@ -1862,8 +1843,6 @@ body {
 @media (min-width:1024px){.od-ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:64px}}
 .od-ask-panel{width:100%;padding:20px;background:#fafafa;border:1px solid #e4e4e7;border-radius:20px}
 @media (min-width:640px){.od-ask-panel{padding:28px}}
-.od-ask-bar{display:flex;align-items:center;gap:12px;height:56px;padding:0 18px;background:#fff;border:1px solid #d4d4d8;border-radius:9999px;box-shadow:0 1px 2px rgba(24,24,27,0.05);color:#a1a1aa;font-size:16px}
-.od-ask-bar .od-brand-mark{width:26px;height:21px}
 .od-ask-label{margin:20px 0 10px;font-size:13px;font-weight:500;color:#71717a}
 .od-ask-list{display:flex;flex-direction:column;gap:8px}
 .od-ask-list li{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid #e4e4e7;border-radius:14px;font-size:15px;line-height:1.4;color:#18181b}
@@ -1895,8 +1874,6 @@ body {
 .od-footer-links a{color:#52525b}
 .od-footer-links a:hover{color:#18181b;text-decoration:underline}
 .od-ask-label--top{margin:0 0 12px}
-.od-ask-bar--asked{color:#18181b;font-weight:500}
-.od-ask-bar--asked{height:auto;min-height:56px;padding:12px 18px;border-radius:22px;line-height:1.35}
 .od-answer{margin-top:12px;padding:18px;background:#fff;border:1px solid #e4e4e7;border-radius:16px}
 .od-answer-lead{font-size:15px;line-height:1.5;color:#18181b}
 .od-answer-lead strong{font-weight:600}
@@ -1937,10 +1914,6 @@ body {
 /* First section fills exactly one screen; content sits centered, with a cue to scroll */
 .od-hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:36px;width:100%;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);padding-bottom:72px}
 @media (min-width:640px){.od-hero{gap:52px;min-height:calc(100vh - 56px - 8vh);min-height:calc(100svh - 56px - 8svh);padding-bottom:88px}}
-.od-hero-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;font-size:14px;font-weight:500;color:#71717a;border-radius:8px;transition:color 180ms}
-.od-hero-cue:hover{color:#18181b}
-.od-hero-cue:focus-visible{outline:2px solid #18181b;outline-offset:2px}
-.od-hero-cue svg{width:20px;height:20px}
 
 /* How it works: clickable steps joined by connectors */
 .od-flow{position:relative;gap:0}
@@ -1995,21 +1968,67 @@ body {
 .od-mini-arrow{align-self:center;color:#2563eb}
 .od-mini-arrow svg{width:18px;height:18px}
 @media (prefers-reduced-motion: reduce){.od-link-pulse{animation:none;display:none}.od-step,.od-step-panel,.od-step-more svg{transition:none}.od-step:hover{transform:none}}
+
+/* Header: links, sign in, primary call to action */
+#site-header{min-height:64px}
+.od-header{transition:box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+.od-header.is-scrolled{background:rgba(255,255,255,0.94);border-bottom-color:rgba(24,24,27,0.10);box-shadow:0 6px 20px rgba(24,24,27,0.06)}
+.od-nav{display:flex;align-items:center;gap:4px}
+.od-nav-link{display:none;padding:8px 12px;border-radius:9999px;font-size:15px;font-weight:500;color:#3f3f46;text-decoration:none;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
+.od-nav-link:hover{color:#09090b;background:#f4f4f5}
+.od-nav-link.is-current{color:#2563eb}
+.od-nav-sep{display:none;width:1px;height:20px;margin:0 8px;background:#e4e4e7}
+.od-nav-signin{appearance:none;font:inherit;padding:8px 14px;border-radius:9999px;border:1px solid #e4e4e7;background:#fff;font-size:14px;font-weight:500;color:#18181b;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.od-nav-signin:hover{background:#fafafa;border-color:#d4d4d8}
+.od-nav-cta{display:none;align-items:center;padding:9px 16px;border-radius:9999px;background:#2563eb;color:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(37,99,235,0.25),0 6px 16px rgba(37,99,235,0.22);transition:background-color .15s ease,box-shadow .15s ease}
+.od-nav-cta:hover{background:#1d4ed8}
+.od-nav-link:focus-visible,.od-nav-signin:focus-visible,.od-nav-cta:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media (min-width:640px){.od-nav-cta{display:inline-flex}.od-nav{gap:8px}.od-nav-signin{border-color:transparent;background:transparent;font-size:15px}.od-nav-signin:hover{background:#f4f4f5;border-color:transparent}}
+@media (min-width:1024px){.od-nav-link,.od-nav-sep{display:inline-flex}.od-nav{gap:2px}.od-nav-cta{margin-left:6px}}
+@media (prefers-reduced-motion: reduce){.od-header,.od-nav-link,.od-nav-signin,.od-nav-cta{transition:none}}
+
+/* Sign in overlay */
+.od-signin::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(ellipse 40% 36% at 50% 46%,rgba(37,99,235,0.08),transparent 70%),radial-gradient(rgba(24,24,27,0.10) 1px,transparent 1.3px);background-size:100% 100%,22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 48%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 60% 60% at 50% 48%,#000 20%,transparent 78%)}
+.od-signin-header{min-height:64px}
+.od-signin-close{appearance:none;font:inherit;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;border:1px solid #e4e4e7;background:#fff;font-size:14px;font-weight:500;color:#18181b;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.od-signin-close:hover{background:#fafafa;border-color:#d4d4d8}
+.od-signin-close svg{width:16px;height:16px}
+.od-signin-close:focus-visible,.od-signin-google:focus-visible,.od-signin-new a:focus-visible,.od-signin-foot a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.od-signin-body{display:flex;flex-direction:column;align-items:center;gap:20px;max-width:440px;padding:32px 16px 72px}
+.od-signin-card{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 28px 28px;background:#fff;border:1px solid #e4e4e7;border-radius:24px;box-shadow:0 1px 2px rgba(24,24,27,0.05),0 18px 40px rgba(37,99,235,0.10)}
+@media (min-width:640px){.od-signin-card{padding:44px 40px 32px}}
+.od-signin-mark{width:52px;height:44px;margin-bottom:18px}
+.od-signin-card h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-0.025em;color:#09090b}
+@media (min-width:640px){.od-signin-card h2{font-size:28px}}
+.od-signin-sub{margin-top:10px;font-size:16px;line-height:24px;color:#52525b;text-wrap:pretty;max-width:22rem}
+.od-signin-google{margin-top:26px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 20px;border-radius:9999px;background:#fff;border:1px solid #d4d4d8;color:#18181b;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 1px 2px rgba(24,24,27,0.06);transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.od-signin-google:hover{background:#fafafa;border-color:#a1a1aa;box-shadow:0 4px 12px rgba(24,24,27,0.08)}
+.od-signin-google svg{width:20px;height:20px;flex:none}
+.od-signin-divider{width:100%;height:1px;margin:26px 0 18px;background:#f0f0f2}
+.od-signin-new{font-size:14px;color:#52525b}
+.od-signin-new a{color:#2563eb;font-weight:600;text-decoration:none}
+.od-signin-new a:hover{text-decoration:underline}
+.od-signin-foot{display:flex;gap:8px;align-items:center;font-size:13px;color:#71717a}
+.od-signin-foot a{color:#71717a;text-decoration:none}
+.od-signin-foot a:hover{color:#18181b;text-decoration:underline}
+@media (prefers-reduced-motion: reduce){.od-signin-close,.od-signin-google{transition:none}}
   </style>
 </head>
 <body class="bg-white text-zinc-900 font-body antialiased selection:bg-blue-100 selection:text-zinc-950">
 
   <!-- Header -->
-  <header class="od-header fixed top-0 left-0 right-0 z-30 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]">
+  <header class="od-header fixed top-0 left-0 right-0 z-30 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]" id="site-header">
     <a href="#top" id="header-home" class="od-brand inline-flex items-center text-zinc-900 font-headline leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
       <svg class="od-brand-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg>
       <span data-design-text-token="title-md"><span class="font-semibold text-zinc-950">office</span><span class="font-semibold text-[#2563eb]">drive</span><span class="font-semibold text-zinc-950">.</span></span>
     </a>
 
-    <nav class="flex items-center gap-xs" aria-label="Primary">
-      <button type="button" id="signin-trigger" class="inline-flex items-center gap-xs px-lg py-sm rounded-full border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50 hover:border-zinc-300 transition-colors duration-state-change whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900" aria-expanded="false" aria-controls="signin-panel">
-        <span data-design-text-token="label-sm" class="font-label text-[14px] font-medium">Sign in</span>
-      </button>
+    <nav class="od-nav" aria-label="Primary">
+      <a href="#how-it-works" class="od-nav-link" data-scroll-to="how-it-works">How it works</a>
+      <a href="#in-practice" class="od-nav-link" data-scroll-to="in-practice">Example</a>
+      <span class="od-nav-sep" aria-hidden="true"></span>
+      <button type="button" id="signin-trigger" class="od-nav-signin" aria-expanded="false" aria-controls="signin-panel">Sign in</button>
+      <a href="#early-access-band" class="od-nav-cta" id="header-cta">Get early access</a>
     </nav>
   </header>
 
@@ -2139,7 +2158,7 @@ body {
           </div>
 
           <div class="flex flex-col items-start gap-lg sm:gap-xl">
-            <p class="font-body text-[17px] sm:text-[20px] leading-[1.5] tracking-[-0.01em] text-zinc-500 text-pretty max-w-2xl">Your accounting, payroll and other information all in one place.</p>
+            <p class="font-body text-[17px] sm:text-[20px] leading-[1.5] tracking-[-0.01em] text-zinc-500 text-pretty max-w-2xl">Your enterprise stack, all in one place.</p>
             <form class="od-cta" data-waitlist method="post" action="/api/waitlist" novalidate>
               <label for="early-email" class="od-sr">Work email</label>
               <input id="early-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" required>
@@ -2148,57 +2167,27 @@ body {
             </form>
             <p id="early-status" class="od-cta-status" role="status" aria-live="polite"></p>
             <p class="od-cta-note">We only use your email to tell you about OfficeDrive. <a href="privacy.html">Privacy</a></p>
-            <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]">
-              <span class="relative flex w-1.5 h-1.5" aria-hidden="true"><span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] opacity-50"></span><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span></span>
-              Coming soon
-            </span>
-          </div>
-          <a href="#features" class="od-hero-cue" data-scroll-to="features"><span>Learn more</span><svg class="od-bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-        </div>
-
-        <h2 class="od-sr">What OfficeDrive does</h2>
-        <div id="features" class="w-full grid pt-md grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2xl">
-          <div class="flex flex-col items-start gap-md text-left">
-            <span class="od-about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5"/></svg></span>
-            <h3 class="font-headline text-[17px] font-semibold tracking-[-0.015em] text-zinc-950">Integration</h3>
-            <p class="font-body text-[15px] leading-[24px] text-zinc-600 text-pretty">Connects to your ERP, accounting, payroll and CRM software and works alongside them, so nothing has to be replaced.</p>
-          </div>
-          <div class="flex flex-col items-start gap-md text-left">
-            <span class="od-about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>
-            <h3 class="font-headline text-[17px] font-semibold tracking-[-0.015em] text-zinc-950">Ledger</h3>
-            <p class="font-body text-[15px] leading-[24px] text-zinc-600 text-pretty">Master data management: OfficeDrive rebuilds the records scattered across your systems into one centralized ledger, so every department works from the same data.</p>
-          </div>
-          <div class="flex flex-col items-start gap-md text-left">
-            <span class="od-about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-            <h3 class="font-headline text-[17px] font-semibold tracking-[-0.015em] text-zinc-950">Permissions</h3>
-            <p class="font-body text-[15px] leading-[24px] text-zinc-600 text-pretty">Decide exactly what each person can see and do.</p>
-          </div>
-          <div class="flex flex-col items-start gap-md text-left">
-            <span class="od-about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 15.5V9a3 3 0 0 1 3-3h6.5M18 8.5V15a3 3 0 0 1-3 3H8.5"/></svg></span>
-            <h3 class="font-headline text-[17px] font-semibold tracking-[-0.015em] text-zinc-950">Functionality</h3>
-            <p class="font-body text-[15px] leading-[24px] text-zinc-600 text-pretty">Take advantage of our powerful platform to build useful workflows across departments.</p>
           </div>
         </div>
 
         <!-- How it works -->
         <section id="how-it-works" class="od-band" aria-labelledby="how-title">
           <div class="od-band-head">
-            <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]"><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]" aria-hidden="true"></span>How it works</span>
             <h2 id="how-title" class="od-h2">One source of truth.</h2>
-            <p class="od-lead">OfficeDrive sits above the platforms you already run and keeps their information organized in one ledger, so it is ready to look up and act on the moment you need it.</p>
+            <p class="od-lead">OfficeDrive sits on top of the platforms you already love.</p>
           </div>
           <div class="od-flow" id="od-steps">
             <button type="button" class="od-card od-step" id="od-step-tools" data-step="tools" aria-expanded="false" aria-controls="od-step-panel">
               <div class="od-card-logos"><svg viewBox="0 0 24 24" fill="#2CA01C" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 2.5h9.2v4.2H6.7v14.8H2.5V2.5Z" fill="#18181B"/><path d="M21.5 21.5h-9.2v-4.2h5V2.5h4.2v19Z" fill="#38BDF8"/><path d="M6.7 2.5h4.5l6.1 14.8v4.2h-4.5L6.7 6.7V2.5Z" fill="#2563EB"/></svg><svg viewBox="0 3 32 17" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.8417 3.39795C21.6957 3.39795 19.6191 4.33475 18.1425 5.96835L10.5178 13.9584C9.73662 14.7675 8.75868 15.2316 7.83474 15.2316C5.86987 15.2316 4.27136 13.5643 4.27136 11.5146C4.27136 9.46514 5.86987 7.79772 7.83474 7.79772C8.80612 7.79772 9.72512 8.21715 10.389 8.92972L13.4376 5.81384C11.9719 4.25155 9.94643 3.34229 7.83474 3.34229C3.51462 3.34229 0 7.00834 0 11.5146C0 16.021 3.51462 19.687 7.83474 19.687C9.81594 19.687 11.6899 18.8784 13.2882 17.3411L13.295 17.3483L13.5528 17.0772C13.5978 17.0307 13.6427 16.9835 13.6873 16.9358L21.1843 9.07931L21.2742 8.99509C22.1267 8.19486 22.8946 7.85337 23.8417 7.85337C25.8066 7.85337 27.4049 9.52081 27.4049 11.5702C27.4049 13.6198 25.8066 15.2873 23.8417 15.2873C22.3674 15.2873 21.0904 14.355 20.5515 12.9996L17.4278 16.2579C18.8787 18.4132 21.2634 19.7427 23.8417 19.7427C28.1618 19.7427 31.6762 16.0766 31.6762 11.5702C31.6762 7.06401 28.1618 3.39795 23.8417 3.39795Z" fill="#2998FF"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4 11.5h4.8v9h6.4v-9H20L12 2.5Z" fill="#188BF6"/><path d="M8.8 14.5h6.4v6H8.8v-6Z" fill="#10B981"/><path d="M12 2.5L7.6 7.5h8.8L12 2.5Z" fill="#F59E0B"/></svg></div>
               <h3>Your tools stay</h3>
-              <p>Keep the ERP, accounting, payroll and CRM software you already run. OfficeDrive connects to them.</p>
+              <p>Keep the ERP, accounting, payroll and CRM software you already run.</p>
               <span class="od-step-more"><span class="od-more-open">See how</span><span class="od-more-close">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="od-link od-link--a" aria-hidden="true"><div class="od-link-line"><span class="od-link-pulse"></span></div></div>
             <button type="button" class="od-card od-card--main od-step" id="od-step-ledger" data-step="ledger" aria-expanded="false" aria-controls="od-step-panel">
               <div class="od-card-icon od-card-icon--folder"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7 11l5 3M17 11l-5 3M12 18v-4" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.9" fill="#FFFFFF"/><circle cx="7" cy="11" r="1.1" fill="#FFFFFF"/><circle cx="17" cy="11" r="1.1" fill="#FFFFFF"/><circle cx="12" cy="18" r="1.1" fill="#FFFFFF"/></svg></div>
               <h3>One ledger</h3>
-              <p>Their records are rebuilt into one centralized ledger, so the latest information is always in one place.</p>
+              <p>We match and reconcile your records on our platform. Multiple systems are not a problem.</p>
               <span class="od-step-more"><span class="od-more-open">See how</span><span class="od-more-close">Hide details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="od-link od-link--b" aria-hidden="true"><div class="od-link-line"><span class="od-link-pulse"></span></div></div>
@@ -2255,9 +2244,8 @@ body {
         <!-- In practice: one view, ready to act on -->
         <section id="in-practice" class="od-band od-ask" aria-labelledby="practice-title">
           <div class="od-band-head">
-            <span class="inline-flex items-center gap-sm rounded-full border border-zinc-200 bg-white pl-[10px] pr-md py-[5px] font-label text-[13px] leading-none font-medium text-zinc-600 shadow-[0_1px_2px_rgba(24,24,27,0.05)]"><span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-[#2563eb]" aria-hidden="true"></span>In practice</span>
             <h2 id="practice-title" class="od-h2">See it. Act on it.</h2>
-            <p class="od-lead">Pull up what you need from any connected platform and take the next step right there, without logging in and out of five different tools.</p>
+            <p class="od-lead">Pull up what you need in OfficeDrive right then and there.</p>
             <ul class="od-points">
               <li>Information from every platform, organized in one ledger</li>
               <li>Always current, with the history of every change</li>
@@ -2316,40 +2304,33 @@ body {
   </section>
 
   <!-- Overlay: Sign in -->
-  <aside id="signin-panel" class="od-overlay fixed inset-0 z-50 bg-white flex flex-col overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="signin-panel-title" aria-hidden="true" inert>
-    <header class="od-header relative shrink-0 z-20 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]">
+  <aside id="signin-panel" class="od-overlay od-signin fixed inset-0 z-50 bg-white flex flex-col overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="signin-panel-title" aria-hidden="true" inert>
+    <header class="od-header od-signin-header relative shrink-0 z-20 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]">
       <a href="#top" id="signin-home" class="od-brand inline-flex items-center text-zinc-900 font-headline leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
         <svg class="od-brand-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg>
         <span data-design-text-token="title-md"><span class="font-semibold text-zinc-950">office</span><span class="font-semibold text-[#2563eb]">drive</span><span class="font-semibold text-zinc-950">.</span></span>
       </a>
-      <button type="button" id="signin-close" class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50 hover:border-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 transition-colors duration-state-change whitespace-nowrap cursor-pointer" aria-label="Close sign in panel">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Close</span>
-      </button>
+      <button type="button" id="signin-close" class="od-signin-close" aria-label="Close sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button>
     </header>
 
-    <div class="od-overlay-body relative z-10 my-auto max-w-lg w-full mx-auto px-xl pt-2xl pb-[84px] flex flex-col items-center gap-2xl">
-      <div class="w-full p-3xl rounded-lg bg-zinc-50 border border-zinc-200 flex flex-col items-center gap-2xl text-center">
-        <div class="flex flex-col gap-md">
-          <h2 id="signin-panel-title" data-design-text-token="headline-md" class="font-headline text-[26px] sm:text-[28px] leading-[34px] font-semibold text-zinc-900">Sign in to OfficeDrive</h2>
-          <p data-design-text-token="body-md" class="font-body text-[17px] leading-[26px] text-zinc-600 text-pretty">
-            Continue with your Google account to access your workspace.
-          </p>
-        </div>
-
-        <a href="https://app.officedrive.io/signin" id="google-signin-btn" class="w-full inline-flex items-center justify-center gap-md px-xl py-lg rounded-full bg-white border border-zinc-300 text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-2 whitespace-nowrap">
+    <div class="od-overlay-body od-signin-body relative z-10 my-auto w-full mx-auto">
+      <div class="od-signin-card">
+        <svg class="od-signin-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg>
+        <h2 id="signin-panel-title">Sign in to OfficeDrive</h2>
+        <p class="od-signin-sub">Continue with your Google account to get to your workspace.</p>
+        <a href="https://app.officedrive.io/signin" id="google-signin-btn" class="od-signin-google">
           <svg class="w-[22px] h-[22px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
             <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
             <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
           </svg>
-          <span data-design-text-token="label-lg" class="font-label text-[16px] font-medium">Sign in with Google</span>
+          <span>Sign in with Google</span>
         </a>
+        <div class="od-signin-divider" aria-hidden="true"></div>
+        <p class="od-signin-new">New to OfficeDrive? <a href="#early-access-band" id="signin-get-access">Get early access</a></p>
       </div>
-
-      <p data-design-text-token="label-sm" class="font-label text-[14px] text-zinc-500 text-center">
-        © 2026 OfficeDrive Inc.
-      </p>
+      <p class="od-signin-foot"><a href="privacy.html">Privacy</a><span aria-hidden="true">·</span>© 2026 OfficeDrive Inc.</p>
     </div>
   </aside>
 
@@ -2400,6 +2381,40 @@ body {
         steps.forEach((b) => b.addEventListener("click", () => show(active === b ? null : b)));
         if (wide.addEventListener) wide.addEventListener("change", place);
       })();
+      // Header: scrolled state, current section, early-access button
+      (function () {
+        const header = document.getElementById("site-header");
+        const scroller = document.getElementById("top");
+        const cta = document.getElementById("header-cta");
+        const links = Array.from(document.querySelectorAll(".od-nav-link"));
+        if (!header || !scroller) return;
+        const sections = links.map((a) => document.getElementById(a.dataset.scrollTo)).filter(Boolean);
+        let ticking = false;
+        function update() {
+          ticking = false;
+          header.classList.toggle("is-scrolled", scroller.scrollTop > 8);
+          const line = scroller.getBoundingClientRect().top + 120;
+          let current = null;
+          sections.forEach((sec) => { if (sec.getBoundingClientRect().top <= line) current = sec.id; });
+          links.forEach((a) => {
+            const on = a.dataset.scrollTo === current;
+            a.classList.toggle("is-current", on);
+            if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+          });
+        }
+        scroller.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+        if (cta) cta.addEventListener("click", (e) => {
+          const target = document.getElementById("early-access-band");
+          const input = target && target.querySelector('input[type="email"]');
+          if (!target) return;
+          e.preventDefault();
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 88;
+          scroller.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+          if (input) setTimeout(() => input.focus({ preventScroll: true }), reduce ? 0 : 450);
+        });
+      })();
       document.querySelectorAll("[data-scroll-to]").forEach((a) => a.addEventListener("click", (e) => {
         const target = document.getElementById(a.dataset.scrollTo);
         if (!target || !heroSection) return;
@@ -2437,6 +2452,19 @@ body {
       if (signinTrigger) signinTrigger.addEventListener("click", openSignIn);
       if (signinClose) signinClose.addEventListener("click", closeSignIn);
       if (signinHome) signinHome.addEventListener("click", (e) => { e.preventDefault(); closeSignIn(); });
+      const signinGetAccess = document.getElementById("signin-get-access");
+      if (signinGetAccess) signinGetAccess.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeSignIn();
+        const cta = document.getElementById("header-cta");
+        const band = document.getElementById("early-access-band");
+        if (!band || !heroSection) return;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const top = band.getBoundingClientRect().top - heroSection.getBoundingClientRect().top + heroSection.scrollTop - 88;
+        heroSection.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+        const input = band.querySelector('input[type="email"]');
+        if (input) setTimeout(() => input.focus({ preventScroll: true }), reduce ? 0 : 450);
+      });
 
       document.addEventListener("keydown", (event) => {
         if (isSignInOpen()) {
