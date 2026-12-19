@@ -1,9 +1,17 @@
 {
-  // OfficeDrive public website (officedrive.io). Static files only, no Worker code.
+  // OfficeDrive public website (officedrive.io).
   // Cloudflare Workers Builds deploys this on every push to main.
+  // public/ is served as static files; only /api/* runs src/worker.js.
   "name": "officedrive-website",
   "compatibility_date": "2026-12-18",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    // Early-access sign-ups from the home page form. Keys: "email:<address>", values: JSON with signed_up_at, source, country.
+    { "binding": "WAITLIST", "id": "e4392ecdf2f84e84b1645592e58aa5bd" }
+  ]
 }
