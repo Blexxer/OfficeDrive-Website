@@ -1875,9 +1875,10 @@ body {
   #erp-row .erp-slot > span,#erp-row .erp-reel-outgoing > span{font-size:12.5px}
 }
 /* First section fills exactly one screen; the headline and spacing grow with the screen height so it reads as full, not empty. Content sits slightly above center */
-.od-hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(20px,3.6svh,34px);width:100%;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);padding-bottom:calc(28px + 5svh)}
+.od-hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(20px,3.6svh,34px);width:100%;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);padding-bottom:calc(40px + 5svh)}
+.od-hero .od-signup{margin-top:-12px}
 .od-hero h1{font-size:36px;max-width:none}
-@media (min-width:640px){.od-hero{gap:clamp(22px,4.2svh,51px);min-height:calc(100vh - 56px - 8vh);min-height:calc(100svh - 56px - 8svh);padding-bottom:calc(16.8svh - 13px)}.od-hero h1{font-size:44px}}
+@media (min-width:640px){.od-hero{gap:clamp(22px,4.2svh,51px);min-height:calc(100vh - 56px - 8vh);min-height:calc(100svh - 56px - 8svh);padding-bottom:calc(16.8svh + 3px)}.od-hero .od-signup{margin-top:-16px}.od-hero h1{font-size:44px}}
 /* How it works sits closer to the hero */
 #how-it-works{padding-top:0}
 
