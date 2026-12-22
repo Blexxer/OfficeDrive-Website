@@ -1307,7 +1307,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Hero backdrop: a faint dot grid and a soft blue wash, fading out from the center */
+/* Hero backdrop: a soft blue wash, fading out from the center */
 
 .od-grid::before {
   content: "";
@@ -1315,9 +1315,7 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 36% 34% at 24% 50%, rgba(37, 99, 235, 0.07), transparent 70%),
-    radial-gradient(rgba(24, 24, 27, 0.10) 1px, transparent 1.3px);
-  background-size: 100% 100%, 22px 22px;
+    radial-gradient(ellipse 36% 34% at 24% 50%, rgba(37, 99, 235, 0.07), transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 42%, #000 20%, transparent 78%);
   mask-image: radial-gradient(ellipse 70% 62% at 50% 42%, #000 20%, transparent 78%);
 }
@@ -2009,7 +2007,7 @@ body {
 @media (prefers-reduced-motion: reduce){.od-header,.od-nav-link,.od-nav-signin,.od-nav-cta{transition:none}}
 
 /* Sign in overlay */
-.od-signin::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(ellipse 40% 36% at 50% 46%,rgba(37,99,235,0.08),transparent 70%),radial-gradient(rgba(24,24,27,0.10) 1px,transparent 1.3px);background-size:100% 100%,22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 48%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 60% 60% at 50% 48%,#000 20%,transparent 78%)}
+.od-signin::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(ellipse 40% 36% at 50% 46%,rgba(37,99,235,0.08),transparent 70%);-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 48%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 60% 60% at 50% 48%,#000 20%,transparent 78%)}
 .od-signin-header{min-height:64px}
 .od-signin-close{appearance:none;font:inherit;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;border:1px solid #e4e4e7;background:#fff;font-size:14px;font-weight:500;color:#18181b;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
 .od-signin-close:hover{background:#fafafa;border-color:#d4d4d8}
