@@ -13,10 +13,14 @@ const ALLOWED_ORIGINS = new Set([
   "https://officedrive-website.georgekammar.workers.dev",
 ]);
 const MAX_BODY_BYTES = 2048;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_EMAIL_BYTES = 254;
+// One @, a dotted domain, and none of the characters that only show up in junk or markup.
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"\p{C}]+@[^\s@<>()[\]\\,;:"\p{C}.]+(\.[^\s@<>()[\]\\,;:"\p{C}.]+)+$/u;
 const SECURITY_HEADERS = {
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 
@@ -35,7 +39,7 @@ function page(status, title, message) {
     status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       ...SECURITY_HEADERS,
     },
   });
@@ -48,6 +52,38 @@ function reply(asPage, status, body) {
   if (body.error === "invalid_email") return page(400, "Check your email", "That email address doesn't look right. Go back and try again.");
   if (body.error === "rate_limited") return page(429, "Too many tries", "Please wait a minute and try again.");
   return page(status, "Something went wrong", "We couldn't save your email right now. Please try again later.");
+}
+
+// Rate-limit key: the IPv4 address, or the /64 network for IPv6, because one visitor can
+// use any address in their own /64 and would otherwise get a fresh allowance each time.
+export function limiterKey(ip) {
+  if (!ip) return "unknown";
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [head, tail] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
+// Read the body, giving up as soon as it passes the limit. Returns null when it is too large.
+async function readBody(request) {
+  if (Number(request.headers.get("Content-Length")) > MAX_BODY_BYTES) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
 }
 
 export async function handleWaitlist(request, env) {
@@ -69,13 +105,23 @@ export async function handleWaitlist(request, env) {
 
   // Basic abuse protection: a few sign-ups per minute per visitor (binding is optional).
   if (env.WAITLIST_LIMITER) {
-    const key = request.headers.get("CF-Connecting-IP") || "unknown";
-    const { success } = await env.WAITLIST_LIMITER.limit({ key });
+    let success = true;
+    try {
+      ({ success } = await env.WAITLIST_LIMITER.limit({ key: limiterKey(request.headers.get("CF-Connecting-IP")) }));
+    } catch {
+      // If the limiter itself is down, let real sign-ups through.
+      console.error("waitlist: rate limiter unavailable");
+    }
     if (!success) return reply(asPage, 429, { ok: false, error: "rate_limited" });
   }
 
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) {
+  let raw;
+  try {
+    raw = await readBody(request);
+  } catch {
+    return reply(asPage, 400, { ok: false, error: "bad_body" });
+  }
+  if (raw === null) {
     return reply(asPage, 413, { ok: false, error: "too_large" });
   }
   let data;
@@ -97,21 +143,27 @@ export async function handleWaitlist(request, env) {
     return reply(asPage, 200, { ok: true });
   }
   const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !EMAIL_RE.test(email)) {
+  if (new TextEncoder().encode(email).length > MAX_EMAIL_BYTES || !EMAIL_RE.test(email)) {
     return reply(asPage, 400, { ok: false, error: "invalid_email" });
   }
   const key = "email:" + email;
-  const existing = await env.WAITLIST.get(key);
-  if (!existing) {
-    await env.WAITLIST.put(
-      key,
-      JSON.stringify({
-        email,
-        signed_up_at: new Date().toISOString(),
-        source: "officedrive.io",
-        country: (request.cf && request.cf.country) || null,
-      })
-    );
+  try {
+    const existing = await env.WAITLIST.get(key);
+    if (!existing) {
+      await env.WAITLIST.put(
+        key,
+        JSON.stringify({
+          email,
+          signed_up_at: new Date().toISOString(),
+          source: "officedrive.io",
+          country: (request.cf && request.cf.country) || null,
+        })
+      );
+    }
+  } catch {
+    // Never claim success when the sign-up wasn't saved. No email in the log.
+    console.error("waitlist: storage unavailable");
+    return reply(asPage, 503, { ok: false, error: "storage" });
   }
   // Same answer for new and repeat sign-ups, so the form can't be used to check who is on the list.
   return reply(asPage, 200, { ok: true });

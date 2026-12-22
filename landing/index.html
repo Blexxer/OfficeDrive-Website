@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z' fill='%232563EB'/%3E%3Cpath d='M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z' fill='%2360A5FA'/%3E%3Cpath d='M7 11l5 3M17 11l-5 3M12 18v-4' stroke='white' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='14' r='2' fill='white'/%3E%3Ccircle cx='7' cy='11' r='1.2' fill='white'/%3E%3Ccircle cx='17' cy='11' r='1.2' fill='white'/%3E%3Ccircle cx='12' cy='18' r='1.2' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
 /* Built with Tailwind CSS 3.4.17 from src/index.html; edit the source and rebuild rather than this block */
 *, ::before, ::after {
@@ -1954,6 +1954,7 @@ body {
 @media (prefers-reduced-motion: reduce){.od-folder,.od-fold-node,.od-fold-ring,.od-fold-sig{animation:none}}
 
 /* Hardening */
+#how-it-works,#in-practice,#early-access-band{scroll-margin-top:88px}
 #top:focus{outline:none}
 #erp-row:focus-visible{outline:2px solid #2563eb;outline-offset:4px;border-radius:8px}
 .od-sr{margin:-1px;padding:0;border:0;clip-path:inset(50%)}
@@ -2045,7 +2046,7 @@ body {
 .od-tile{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #e4e4e7;background:#fff;box-shadow:0 1px 2px rgba(24,24,27,0.05)}
 .od-tile svg,.od-tile img{width:26px;height:26px;flex:none}
   </style>
-<noscript><style>.od-step-more{display:none}.od-step{cursor:default}</style></noscript>
+<noscript><style>.od-step-more{display:none}.od-step{cursor:default}#signin-trigger{display:none}</style></noscript>
 </head>
 <body class="bg-white text-zinc-900 font-body antialiased selection:bg-blue-100 selection:text-zinc-950">
 
@@ -2201,7 +2202,7 @@ body {
             </div>
             <form class="od-cta" data-waitlist method="post" action="/api/waitlist" novalidate>
               <label for="early-email" class="od-sr">Work email</label>
-              <input id="early-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" maxlength="254" spellcheck="false" autocapitalize="off" required>
+              <input id="early-email" aria-describedby="early-status" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" maxlength="254" spellcheck="false" autocapitalize="off" required>
               <span class="od-hp" aria-hidden="true"><label for="early-company">Company</label><input id="early-company" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></span>
               <button type="submit">Get early access</button>
             </form>
@@ -2325,7 +2326,7 @@ body {
           <p>Leave your work email and we'll let you know when it opens.</p>
           <form class="od-cta od-cta--dark" data-waitlist method="post" action="/api/waitlist" novalidate>
             <label for="final-email" class="od-sr">Work email</label>
-            <input id="final-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" maxlength="254" spellcheck="false" autocapitalize="off" required>
+            <input id="final-email" aria-describedby="final-status" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email" maxlength="254" spellcheck="false" autocapitalize="off" required>
             <span class="od-hp" aria-hidden="true"><label for="final-company">Company</label><input id="final-company" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></span>
             <button type="submit">Get early access</button>
           </form>
@@ -2344,7 +2345,7 @@ body {
   </section>
 
   <!-- Overlay: Sign in -->
-  <aside id="signin-panel" class="od-overlay od-signin fixed inset-0 z-50 bg-white flex flex-col overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="signin-panel-title" aria-hidden="true" inert>
+  <div id="signin-panel" class="od-overlay od-signin fixed inset-0 z-50 bg-white flex flex-col overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="signin-panel-title" aria-hidden="true" inert>
     <header class="od-header od-signin-header relative shrink-0 z-20 flex items-center justify-between gap-lg px-[max(16px,calc((100%-1220px)/2))] sm:px-[max(24px,calc((100%-1220px)/2))] py-[14px]">
       <a href="#top" id="signin-home" class="od-brand inline-flex items-center text-zinc-900 font-headline leading-none tracking-[-0.035em] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-900 focus-visible:outline-offset-4 rounded-sm" aria-label="OfficeDrive home">
         <svg class="od-brand-mark" viewBox="2 3.5 20 17" fill="none" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.172a2 2 0 0 1 1.414.586L11.5 6H19.5A2.5 2.5 0 0 1 22 8.5v9A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-11Z" fill="#2563EB"/><path d="M2 9.5A2 2 0 0 1 4 7.5h16a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-8Z" fill="#60A5FA"/><path d="M7.2 11.2l4.8 2.9M16.8 11.2l-4.8 2.9M12 17.8v-3.7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14.1" r="2" fill="#FFFFFF"/><circle cx="7.2" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="16.8" cy="11.2" r="1.35" fill="#FFFFFF"/><circle cx="12" cy="17.8" r="1.35" fill="#FFFFFF"/></svg>
@@ -2372,7 +2373,7 @@ body {
       </div>
       <p class="od-signin-foot"><a href="privacy.html">Privacy</a><span aria-hidden="true">·</span>© 2026 OfficeDrive Inc.</p>
     </div>
-  </aside>
+  </div>
 
   <script>
     (() => {
@@ -2501,7 +2502,6 @@ body {
       if (signinGetAccess) signinGetAccess.addEventListener("click", (e) => {
         e.preventDefault();
         closeSignIn();
-        const cta = document.getElementById("header-cta");
         const band = document.getElementById("early-access-band");
         if (!band || !heroSection) return;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2752,6 +2752,16 @@ body {
               body: JSON.stringify({ email, company: honeypot ? honeypot.value : "" }),
               signal: controller ? controller.signal : undefined
             });
+            if (res.status === 400) {
+              emailInput.setAttribute("aria-invalid", "true");
+              setStatus("That email address doesn't look right. Please check it.", "error");
+              emailInput.focus();
+              return;
+            }
+            if (res.status === 429) {
+              setStatus("Too many tries. Please wait a minute and try again.", "error");
+              return;
+            }
             if (!res.ok) throw new Error("status " + res.status);
             form.reset();
             setStatus("Thanks, you're on the list. We'll be in touch.", "ok");
@@ -2760,6 +2770,8 @@ body {
           } finally {
             if (timer) clearTimeout(timer);
             submitBtn.disabled = false;
+            // Disabling the button drops keyboard focus; put it back unless the visitor has moved on
+            if (!document.activeElement || document.activeElement === document.body) submitBtn.focus({ preventScroll: true });
           }
         });
       });

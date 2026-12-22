@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import worker, { handleWaitlist } from "../src/worker.js";
+import worker, { handleWaitlist, limiterKey } from "../src/worker.js";
 
 function kv() {
   const m = new Map();
@@ -61,6 +61,46 @@ assert.equal(r.status, 429);
 assert.ok(!env.WAITLIST.m.has("email:limit@x.co"));
 const allowed = { ...env, WAITLIST_LIMITER: { limit: async ({ key }) => { assert.equal(key, "1.2.3.4"); return { success: true }; } } };
 assert.equal((await handleWaitlist(req(JSON.stringify({ email: "ok@x.co" })), allowed)).status, 200);
+
+// Storage down: an honest 503 in both formats, never "you're on the list"
+const quiet = console.error;
+console.error = () => {};
+for (const broken of [
+  { get: async () => { throw new Error("kv"); }, put: async () => {} },
+  { get: async () => null, put: async () => { throw new Error("kv"); } },
+]) {
+  r = await handleWaitlist(req(JSON.stringify({ email: "down@x.co" })), { ...env, WAITLIST: broken });
+  assert.equal(r.status, 503);
+  assert.equal((await r.json()).ok, false);
+  r = await handleWaitlist(req("email=down%40x.co", { ct: form }), { ...env, WAITLIST: broken });
+  assert.equal(r.status, 503);
+  assert.match(await r.text(), /couldn't save/);
+}
+// Limiter down: sign-ups still work
+const limiterDown = { WAITLIST: kv(), WAITLIST_LIMITER: { limit: async () => { throw new Error("rl"); } } };
+assert.equal((await handleWaitlist(req(JSON.stringify({ email: "a@b.co" })), limiterDown)).status, 200);
+assert.equal(limiterDown.WAITLIST.m.size, 1);
+console.error = quiet;
+
+// IPv6 visitors are limited by network, not by single address
+assert.equal(limiterKey("2001:db8:1:2:aaaa::1"), limiterKey("2001:0db8:0001:0002:ffff:1:2:3"));
+assert.notEqual(limiterKey("2001:db8:1:2::1"), limiterKey("2001:db8:1:3::1"));
+assert.equal(limiterKey("2001:db8::1"), "2001:db8:0:0::/64");
+assert.equal(limiterKey("1.2.3.4"), "1.2.3.4");
+assert.equal(limiterKey(null), "unknown");
+
+// Size is counted in bytes, and an endless body is cut off instead of being read to the end
+assert.equal((await handleWaitlist(req(JSON.stringify({ email: "a@b.co", pad: "\u20ac".repeat(800) })), env)).status, 413);
+let pulled = 0;
+const endless = new ReadableStream({ pull(c) { pulled++; c.enqueue(new Uint8Array(1024)); } });
+r = await handleWaitlist(new Request("https://officedrive.io/api/waitlist", { method: "POST", duplex: "half", body: endless, headers: { Origin: "https://officedrive.io", "Content-Type": "application/json" } }), env);
+assert.equal(r.status, 413);
+assert.ok(pulled < 10);
+
+// Junk addresses refused, unusual real ones accepted
+const mail = async (email) => (await handleWaitlist(req(JSON.stringify({ email })), { WAITLIST: kv() })).status;
+for (const bad of ["<script>@x.co", "a@b", "a@b..co", "a@.co", "a@@b.co", "a,b@x.co", "a\u0000@x.co", "a@x.co\nbcc:z@y.co", "\u20ac".repeat(100) + "@x.co"]) assert.equal(await mail(bad), 400, bad);
+for (const good of ["first.last+tag@sub.example.co.uk", "o'brien@example.com", "j\u00fcrgen@m\u00fcller.de"]) assert.equal(await mail(good), 200, good);
 
 // routing: other paths go to assets, unknown /api 404
 assert.equal(await (await worker.fetch(new Request("https://officedrive.io/"), env)).text(), "asset");
