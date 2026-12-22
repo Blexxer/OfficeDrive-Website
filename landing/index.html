@@ -1974,11 +1974,11 @@ body {
 .od-step-panel{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
 .od-step-panel.is-open{grid-template-rows:1fr}
 .od-step-panel-inner{overflow:hidden;min-height:0}
-.od-step-detail{display:grid;gap:20px;margin-top:16px;padding:24px;background:#fff;border:1px solid #c4c4cb;border-radius:18px;box-shadow:0 1px 2px rgba(24,24,27,0.05)}
-@media (min-width:768px){.od-step-detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:24px 28px;gap:28px}}
+.od-step-detail{display:grid;gap:20px;margin-top:16px;padding:20px;background:#fff;border:1px solid #c4c4cb;border-radius:18px;box-shadow:0 1px 2px rgba(24,24,27,0.05)}
+@media (min-width:768px){.od-step-detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:24px 20px;gap:28px}}
 @media (min-width:1024px){.od-step-detail{margin-top:16px}}
 .od-step-detail[hidden]{display:none}
-.od-step-detail h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#09090b}
+.od-step-detail h3{text-wrap:balance;font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#09090b}
 .od-step-detail p{margin-top:8px;font-size:15px;line-height:24px;color:#27272a;text-wrap:pretty}
 .od-step-detail .od-step-cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:600;color:#2563eb;text-decoration:none}
 .od-step-detail .od-step-cta:hover{text-decoration:underline}
@@ -2039,7 +2039,7 @@ body {
 
 /* Hero: AI apps OfficeDrive works with, beside the subtitle. Both use a 20px symbol plus the name in the page font so they match */
 .od-tagline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.od-works{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#3f3f46}
+.od-works{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:500;color:#18181b}
 .od-works-item{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid #a1a1aa;border-radius:9999px;background:#fff;font-weight:600;color:#18181b;white-space:nowrap}
 .od-works-item img{width:20px;height:20px;flex:none}
 @media (max-width:380px){.od-works-item{gap:6px;padding:0 10px}.od-works-item img{width:18px;height:18px}}
@@ -2054,6 +2054,7 @@ body {
 .od-signup .od-cta{margin-top:4px}
 .od-signup .od-cta-note,.od-signup .od-cta-status{margin-top:-4px}
 .od-folder{margin-left:-14px}
+.erp-slot .opacity-90{opacity:1}
 .od-card-icon--folder{margin-left:-4px}
 @media (min-width:1024px){.od-hero h1{font-size:clamp(48px,7.2svh,70px)}}
 #how-it-works{margin-top:-20px}
