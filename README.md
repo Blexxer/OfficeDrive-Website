@@ -3,7 +3,7 @@
 Public website for OfficeDrive at officedrive.io.
 
 - `public/index.html` is the home page, `public/privacy.html` the privacy notice (served at /privacy), `public/404.html` the not-found page. Every file in `public/` is served as-is.
-- The site is paused: `public/index.html` is currently a "We'll be back soon" page. The finished landing page (v145) is kept in `landing/index.html`, which is not served. To bring the site back, copy `landing/index.html` over `public/index.html` and push.
+- The site is paused: `public/index.html` is currently a "We'll be back soon" page. The finished landing page (v146) is kept in `landing/index.html`, which is not served. To bring the site back, copy `landing/index.html` over `public/index.html` and push.
 - `public/_headers` sets security headers (CSP, HSTS, nosniff, frame blocking) on every page; `robots.txt` and `sitemap.xml` are for search engines.
 - `src/worker.js` handles `/api/*` only (everything else is served straight from `public/`):
   - `POST /api/waitlist` with `{"email": "..."}` saves an early-access sign-up in the `WAITLIST` KV namespace
